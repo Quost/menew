@@ -40,6 +40,8 @@ final class MCPHTTP: @unchecked Sendable {
     static var localURL: String { "http://127.0.0.1:\(port)/mcp/\(token)" }
 
     private let queue = DispatchQueue(label: "menew.mcp.http")
+    /// Os pedidos ao filho rodam aqui, fora da fila do servidor: um pedido lento não segura o desligar
+    private let calls = DispatchQueue(label: "menew.mcp.http.calls")
     private let child = MCPChild()
     private var listener: NWListener?
     private(set) var error: String?
@@ -54,6 +56,7 @@ final class MCPHTTP: @unchecked Sendable {
 
     private func start() {
         _ = Self.token
+        child.resume()
         do {
             let params = NWParameters.tcp
             params.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: NWEndpoint.Port(rawValue: Self.port)!)
@@ -91,8 +94,10 @@ final class MCPHTTP: @unchecked Sendable {
             case .incomplete where !done && err == nil:
                 self.receive(c, buf)
             case .complete(let req):
-                let reply = self.respond(req)
-                c.send(content: reply.data, completion: .contentProcessed { _ in c.cancel() })
+                self.calls.async {
+                    let reply = self.respond(req)
+                    c.send(content: reply.data, completion: .contentProcessed { _ in c.cancel() })
+                }
             default:
                 c.send(content: HTTPReply(status: 400, body: Data()).data, completion: .contentProcessed { _ in c.cancel() })
             }
@@ -119,13 +124,22 @@ final class MCPHTTP: @unchecked Sendable {
         guard !messages.isEmpty else { return Self.rpcError(-32600, "Invalid Request") }
         var replies: [Any] = []
         for m in messages {
-            guard m["id"] != nil, m["method"] != nil else { child.notify(m); continue }
-            replies.append(child.call(m) ?? ["jsonrpc": "2.0", "id": m["id"]!, "error": ["code": -32603, "message": "Menew could not answer"]])
+            guard let id = m["id"], m["method"] != nil else { child.notify(m); continue }
+            switch child.call(m) {
+            case .reply(let r): replies.append(r)
+            // -32001: o código de "tempo esgotado" dos SDKs do MCP
+            case .timedOut: replies.append(Self.rpcFailure(id, -32001, "Menew took too long to answer"))
+            case .failed: replies.append(Self.rpcFailure(id, -32603, "Menew could not answer"))
+            }
         }
         guard !replies.isEmpty else { return HTTPReply(status: 202, body: Data()) }
         let out: Any = batch != nil ? replies : replies[0]
         let data = (try? JSONSerialization.data(withJSONObject: out, options: [.withoutEscapingSlashes])) ?? Data()
         return HTTPReply(status: 200, body: data, extra: ["Content-Type": "application/json"])
+    }
+
+    private static func rpcFailure(_ id: Any, _ code: Int, _ message: String) -> [String: Any] {
+        ["jsonrpc": "2.0", "id": id, "error": ["code": code, "message": message] as [String: Any]]
     }
 
     private static func rpcError(_ code: Int, _ message: String) -> HTTPReply {
@@ -146,63 +160,109 @@ final class MCPHTTP: @unchecked Sendable {
     }
 }
 
-/// Um `Menew --mcp` que fica aberto e responde aos pedidos, um de cada vez
+/// Um `Menew --mcp` que fica aberto e responde aos pedidos, um de cada vez.
+/// A leitura tem prazo: um filho travado é encerrado (o próximo pedido abre outro) e quem pediu recebe um erro.
 final class MCPChild: @unchecked Sendable {
-    private let lock = NSLock()
+    enum Outcome { case reply([String: Any]), failed, timedOut }
+
+    /// Quanto um pedido espera pela resposta do filho
+    static let timeout: TimeInterval = 15
+
+    /// Um pedido por vez (protege a escrita, o `input` e o `output`)
+    private let callLock = NSLock()
+    /// Protege o processo e o que chega do filho; nunca fica preso esperando o filho
+    private let state = NSCondition()
     private var process: Process?
     private var input: FileHandle?
     private var output: FileHandle?
     private var pending = Data()
+    private var eof = false
+    /// Muda a cada filho novo: o que chega de um filho antigo é ignorado
+    private var generation = 0
+    /// Desligado: não abre filho novo até o servidor voltar
+    private var stopped = false
 
-    func call(_ msg: [String: Any]) -> [String: Any]? {
-        lock.lock(); defer { lock.unlock() }
+    func call(_ msg: [String: Any]) -> Outcome {
+        callLock.lock(); defer { callLock.unlock() }
         for _ in 0..<2 {
             guard write(msg) else { restart(); continue }
-            if let reply = readReply(id: msg["id"]) { return reply }
-            restart()
+            switch readReply(id: msg["id"]) {
+            case .reply(let r): return .reply(r)
+            // Travado: encerra e não tenta de novo agora (seriam mais 15 s); o próximo pedido abre outro filho
+            case .timedOut: restart(relaunch: false); return .timedOut
+            case .failed: restart()
+            }
         }
-        return nil
+        return .failed
     }
 
     func notify(_ msg: [String: Any]) {
-        lock.lock(); defer { lock.unlock() }
+        callLock.lock(); defer { callLock.unlock() }
         if !write(msg) { restart() }
     }
 
+    func resume() {
+        state.lock(); stopped = false; state.unlock()
+    }
+
+    /// Não espera o pedido em andamento: encerrar o filho fecha a saída dele e acorda quem está lendo
     func stop() {
-        lock.lock(); defer { lock.unlock() }
-        restart(relaunch: false)
+        state.lock()
+        stopped = true
+        let p = process
+        state.unlock()
+        if let p { Self.end(p) }
+        // Sem pedido em andamento, limpa agora; com um, ele limpa ao terminar (e não abre outro filho)
+        if callLock.try() { restart(relaunch: false); callLock.unlock() }
     }
 
     private func write(_ msg: [String: Any]) -> Bool {
-        if process?.isRunning != true { restart() }
+        state.lock(); let running = process?.isRunning == true; state.unlock()
+        if !running { restart() }
         guard let input, let data = try? JSONSerialization.data(withJSONObject: msg, options: [.withoutEscapingSlashes]) else { return false }
         do { try input.write(contentsOf: data + Data("\n".utf8)); return true } catch { return false }
     }
 
-    /// Lê linhas até a resposta com o mesmo id (o filho só responde a pedidos)
-    private func readReply(id: Any?) -> [String: Any]? {
-        guard let output else { return nil }
+    /// Lê linhas até a resposta com o mesmo id (o filho só responde a pedidos), até o prazo
+    private func readReply(id: Any?) -> Outcome {
         let want = id.map { "\($0)" }
+        let deadline = Date().addingTimeInterval(Self.timeout)
+        state.lock(); defer { state.unlock() }
+        guard process != nil else { return .failed }
         while true {
             if let nl = pending.firstIndex(of: 0x0A) {
                 let line = pending[pending.startIndex..<nl]
                 pending.removeSubrange(pending.startIndex...nl)
                 guard let obj = try? JSONSerialization.jsonObject(with: line) as? [String: Any] else { continue }
-                if obj["id"].map({ "\($0)" }) == want { return obj }
+                if obj["id"].map({ "\($0)" }) == want { return .reply(obj) }
                 continue
             }
-            let chunk = output.availableData
-            guard !chunk.isEmpty else { return nil }
-            pending.append(chunk)
+            if eof { return .failed }
+            if !state.wait(until: deadline), pending.firstIndex(of: 0x0A) == nil, !eof { return .timedOut }
         }
     }
 
+    /// Chamado na fila do FileHandle a cada pedaço que o filho escreve (vazio: a saída fechou)
+    private func received(_ chunk: Data, generation gen: Int) {
+        state.lock(); defer { state.unlock() }
+        guard gen == generation else { return }
+        if chunk.isEmpty { eof = true } else { pending.append(chunk) }
+        state.broadcast()
+    }
+
+    /// Só com o callLock (ou de dentro de call/notify)
     private func restart(relaunch: Bool = true) {
-        if let p = process, p.isRunning { p.terminate() }
+        state.lock()
+        let old = process
+        process = nil; pending = Data(); eof = false; generation += 1
+        let gen = generation
+        let launch = relaunch && !stopped
+        state.unlock()
+        if let old { Self.end(old) }
         try? input?.close()
-        process = nil; input = nil; output = nil; pending = Data()
-        guard relaunch, let exe = Bundle.main.executableURL else { return }
+        output?.readabilityHandler = nil
+        input = nil; output = nil
+        guard launch, let exe = Bundle.main.executableURL else { return }
         let p = Process()
         p.executableURL = exe
         p.arguments = [MCPServer.flag]
@@ -210,10 +270,32 @@ final class MCPChild: @unchecked Sendable {
         p.standardInput = inPipe
         p.standardOutput = outPipe
         p.standardError = FileHandle.nullDevice
-        do { try p.run() } catch { return }
-        process = p
+        // Escrever para um filho que acabou de morrer dá erro em vez de derrubar o Menew com SIGPIPE
+        _ = fcntl(inPipe.fileHandleForWriting.fileDescriptor, F_SETNOSIGPIPE, 1)
+        outPipe.fileHandleForReading.readabilityHandler = { [weak self] h in
+            let chunk = h.availableData
+            if chunk.isEmpty { h.readabilityHandler = nil }
+            self?.received(chunk, generation: gen)
+        }
+        do { try p.run() } catch {
+            outPipe.fileHandleForReading.readabilityHandler = nil
+            return
+        }
+        state.lock()
+        if generation == gen, !stopped { process = p } else { Self.end(p) }
+        state.unlock()
         input = inPipe.fileHandleForWriting
         output = outPipe.fileHandleForReading
+    }
+
+    /// SIGTERM e, se o filho não sair em 2 s, SIGKILL
+    private static func end(_ p: Process) {
+        guard p.isRunning else { return }
+        p.terminate()
+        let pid = p.processIdentifier
+        DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
+            if p.isRunning { kill(pid, SIGKILL) }
+        }
     }
 }
 
