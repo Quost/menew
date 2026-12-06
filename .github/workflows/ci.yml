@@ -52,6 +52,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Quost/menew-site
+          # Fixo num commit da main do menew-site: uma mudança lá não quebra o CI daqui sem aviso.
+          # Atualize de propósito quando o validador mudar (git ls-remote https://github.com/Quost/menew-site refs/heads/main)
+          ref: bf3b785c339a70aa41585080cfcd32e5870ee9a0
           path: .menew-site
           persist-credentials: false
       - name: Conferir o conteúdo do site
