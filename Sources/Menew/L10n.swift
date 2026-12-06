@@ -1,4 +1,5 @@
 import Foundation
+import struct os.OSAllocatedUnfairLock
 
 /// Idiomas da interface. O português é o texto-fonte (as chaves da tabela abaixo).
 enum Lang: String, CaseIterable {
@@ -46,17 +47,16 @@ enum Lang: String, CaseIterable {
 }
 
 enum L10n {
-    nonisolated(unsafe) private static var cachedSetting: String?
-    nonisolated(unsafe) private static var cachedLang: Lang = .en
+    /// O último ajuste lido e o idioma dele. L() roda também fora da thread principal, por isso a trava
+    private static let cache = OSAllocatedUnfairLock<(setting: String?, lang: Lang)>(initialState: (nil, .en))
 
     /// "auto" segue o sistema; senão, o código do idioma escolhido nos Ajustes
     static var current: Lang {
         let setting = UserDefaults.standard.string(forKey: "language") ?? "auto"
-        if setting != cachedSetting {
-            cachedSetting = setting
-            cachedLang = Lang(rawValue: setting) ?? systemLanguage
+        return cache.withLock { c in
+            if c.setting != setting { c = (setting: setting, lang: Lang(rawValue: setting) ?? systemLanguage) }
+            return c.lang
         }
-        return cachedLang
     }
 
     static var locale: Locale { current.locale }

@@ -1,4 +1,5 @@
 import Foundation
+import struct os.OSAllocatedUnfairLock
 
 /// Contas e conversões da paleta. Avaliador próprio (o NSExpression derruba o app com entrada inválida).
 enum Calculator {
@@ -134,10 +135,11 @@ enum Calculator {
     }
 
     private struct RateCache { let date: Date; let rate: Double }
-    nonisolated(unsafe) private static var rates: [String: RateCache] = [:]
+    /// Lida na thread principal (palette) e gravada pela busca assíncrona, por isso a trava
+    private static let rates = OSAllocatedUnfairLock<[String: RateCache]>(initialState: [:])
 
     static func cachedRate(_ from: String, _ to: String) -> Double? {
-        guard let c = rates["\(from)\(to)"], Date().timeIntervalSince(c.date) < 6 * 3600 else { return nil }
+        guard let c = rates.withLock({ $0["\(from)\(to)"] }), Date().timeIntervalSince(c.date) < 6 * 3600 else { return nil }
         return c.rate
     }
 
@@ -147,7 +149,7 @@ enum Calculator {
               let (data, _) = try? await URLSession.shared.data(from: url),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let rate = (json["rates"] as? [String: Double])?[to] else { return nil }
-        rates["\(from)\(to)"] = RateCache(date: Date(), rate: rate)
+        rates.withLock { $0["\(from)\(to)"] = RateCache(date: Date(), rate: rate) }
         return rate
     }
 
