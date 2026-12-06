@@ -15,6 +15,8 @@ Each version's section is shown in the in-app update window and on the GitHub re
 - **Recordings that stop on their own are saved.** If a display is disconnected or the screen recording permission is turned off while recording, Menew now stops, saves what it recorded and tells you why. Stopping right after starting no longer leaves the Mac's audio capture running.
 - **Protected notes stay out of the clipboard history.** Copying a protected note now marks it as a password, like password notes: it isn't saved in the clipboard history, and it's cleared from the clipboard after 30 seconds.
 - **VoiceOver labels.** The clear-search buttons, the ⋯ menus in Memory and Recordings, and the to-do checkboxes in meeting minutes now have names VoiceOver reads out. So does every switch, pop-up menu and field, and clipboard rows, palette results and cards can be opened with VoiceOver. The **Edit** menu is now translated.
+- **Passwords Menew copies never enter its history.** Values copied from password and protected notes, and the passwords Menew makes for sharing, are now always left out of Menew's clipboard history, even with **Ignore passwords** turned off.
+- **A stuck MCP request no longer blocks agents in Docker.** If Menew's MCP helper stops answering, the request gets an error after 15 seconds and the helper starts again, instead of every later request (and turning access off) waiting forever.
 
 ## 1.106.0
 
