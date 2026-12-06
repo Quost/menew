@@ -177,6 +177,8 @@ final class ClipboardManager: ObservableObject {
         let pb = NSPasteboard.general
         guard pb.changeCount != lastChange else { return }
         lastChange = pb.changeCount
+        // Segredo copiado pelo próprio Menew (senhas, notas protegidas, frases de compartilhamento): nunca entra
+        if pb.changeCount == SecretCopy.lastChange { return }
         // Módulo desligado: nem o conteúdo é lido
         if !Module.clipboard.isOn || Self.isPaused { return }
 

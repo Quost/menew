@@ -30,9 +30,13 @@ Whenever a change is visible to users (new feature, renamed screen, new setting,
 
 ## Releasing
 
-1. Update `CHANGELOG.md` (and the items above), commit, push.
-2. `git tag -a vX.Y.Z -m "Menew X.Y.Z" && git push origin vX.Y.Z`
+`main` is protected by a ruleset (pull request required, squash merge only, signed commits, the required checks green) and nobody can bypass it, so a release goes through a pull request too:
+
+1. Rename `## Unreleased` in `CHANGELOG.md` to `## X.Y.Z` (and update the items above).
+2. From `main`, run `scripts/release.sh X.Y.Z` (optionally with a Conventional Commits PR title as a second argument; the default is `chore(release): X.Y.Z`). It checks the changelog and translations, commits (signed) on a `release/vX.Y.Z` branch, pushes it, opens the pull request, turns on auto-merge (squash), waits for the merge (up to `RELEASE_WAIT_MIN` minutes, 60 by default), tags the merged commit on `origin/main` with `git tag -a vX.Y.Z -m "Menew X.Y.Z"`, pushes the tag and follows the `Release` workflow. If it stops (a check failed, the wait ran out), fix it and run the same command again: it picks up the open or merged pull request.
 3. The `Release` workflow builds, signs, notarizes, publishes the `.dmg`/`.zip`/`appcast.xml` and bumps `Casks/menew.rb`. Check it finished green.
+
+Never push to `main` or tag a commit that isn't on `origin/main`.
 
 ### Where workflows run
 

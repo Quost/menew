@@ -54,9 +54,11 @@ jobs:
           P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
         run: |
           KC="$RUNNER_TEMP/build.keychain-db"
-          # A lista de chaves de antes, para o passo final devolver (num Mac de verdade ela não some com a máquina)
+          # A lista de chaves de antes, para o passo final devolver (num Mac de verdade ela não some com a máquina).
+          # Uma por linha num arquivo: caminhos com espaço não se partem
           echo "KC_FILE=$KC" >> "$GITHUB_ENV"
-          echo "KC_BEFORE=$(security list-keychains -d user | tr -d '"' | xargs)" >> "$GITHUB_ENV"
+          echo "KC_BEFORE=$RUNNER_TEMP/keychains-before.txt" >> "$GITHUB_ENV"
+          security list-keychains -d user | sed -E 's/^[[:space:]]*"(.*)"[[:space:]]*$/\1/' > "$RUNNER_TEMP/keychains-before.txt"
           KC_PASS=$(openssl rand -hex 16)
           security create-keychain -p "$KC_PASS" "$KC"
           security set-keychain-settings -lut 21600 "$KC"
@@ -65,7 +67,9 @@ jobs:
           security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$P12_PASSWORD" -T /usr/bin/codesign
           rm "$RUNNER_TEMP/cert.p12"
           security set-key-partition-list -S apple-tool:,apple: -s -k "$KC_PASS" "$KC" > /dev/null
-          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          BEFORE=()
+          while IFS= read -r k; do [ -n "$k" ] && BEFORE+=("$k"); done < "$RUNNER_TEMP/keychains-before.txt"
+          security list-keychains -d user -s "$KC" "${BEFORE[@]}"
           IDENTITY=$(security find-identity -v -p codesigning "$KC" | grep "Developer ID Application" | head -1 | sed -E 's/.*"(.*)"/\1/')
           echo "SIGN_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
 
@@ -209,5 +213,11 @@ jobs:
       - name: Limpar keychain
         if: always() && env.KC_FILE != ''
         run: |
-          security list-keychains -d user -s $KC_BEFORE
+          BEFORE=()
+          if [ -f "$KC_BEFORE" ]; then
+            while IFS= read -r k; do [ -n "$k" ] && BEFORE+=("$k"); done < "$KC_BEFORE"
+          fi
+          # Lista vazia (arquivo sumiu): ao menos tira o keychain temporário, deixando o login
+          [ ${#BEFORE[@]} -gt 0 ] || BEFORE=("$HOME/Library/Keychains/login.keychain-db")
+          security list-keychains -d user -s "${BEFORE[@]}"
           security delete-keychain "$KC_FILE" 2>/dev/null || true

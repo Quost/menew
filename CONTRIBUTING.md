@@ -157,10 +157,11 @@ Pull requests are merged with **Squash and merge**: the whole PR becomes one com
 Before tagging, rename `## Unreleased` to the new version (or add a `## X.Y.Z` section). That section becomes the release notes in the in-app update window and on GitHub.
 
 
-Maintainers run `scripts/release.sh X.Y.Z "type(scope): message"`: it checks the changelog and translations, regenerates the site, commits, waits for any running release, tags and follows the `Release` workflow to the end. Under the hood it's just a tag, and GitHub Actions does the rest:
+`main` only accepts pull requests (squash merge, signed commits, required checks), with no bypass, so releases go through one too. Maintainers run `scripts/release.sh X.Y.Z` from `main` (a second argument sets the pull request title; the default is `chore(release): X.Y.Z`). It checks the changelog and translations, commits on a `release/vX.Y.Z` branch, opens a pull request with auto-merge (squash), waits for the checks and the merge, tags the merged commit, waits for any running release and follows the `Release` workflow to the end. If it stops on the way (a failed check, or the wait runs out), fix it and run the same command again. Under the hood the release is just a tag on a commit that is already on `main`, and GitHub Actions does the rest:
 
 ```bash
-git tag -a v1.2.0 -m "Menew 1.2.0"   # annotated tag, after the changelog is updated and pushed
+git fetch origin
+git tag -a v1.2.0 -m "Menew 1.2.0" origin/main   # annotated tag, after the changelog pull request is merged
 git push origin v1.2.0
 ```
 

@@ -85,16 +85,20 @@ struct SecretField: Identifiable, Equatable {
     }
 }
 
-/// Copia um segredo marcado como confidencial: o Menew e outros gerenciadores de clipboard não guardam,
-/// e some do clipboard depois de 30 s se nada mais foi copiado
+/// Copia um segredo marcado como confidencial: outros gerenciadores de clipboard não guardam, o Menew nunca guarda
+/// (mesmo com "Ignorar senhas" desligado) e some do clipboard depois de 30 s se nada mais foi copiado
 @MainActor
 enum SecretCopy {
+    /// O changeCount do último segredo copiado: o ClipboardManager pula essa mudança, seja qual for o ajuste
+    private(set) static var lastChange: Int?
+
     static func copy(_ value: String) {
         let pb = NSPasteboard.general
         pb.clearContents()
         pb.setString(value, forType: .string)
         pb.setString("", forType: NSPasteboard.PasteboardType("org.nspasteboard.ConcealedType"))
         let count = pb.changeCount
+        lastChange = count
         DispatchQueue.main.asyncAfter(deadline: .now() + 30) {
             if pb.changeCount == count { pb.clearContents() }
         }
