@@ -9,6 +9,7 @@ Each version's section is shown in the in-app update window and on the GitHub re
 - **Reduce motion.** With **Reduce motion** on in System Settings › Accessibility › Display, Menew skips its sliding, spring and expanding animations.
 
 ### Fixed
+- **Currency rates when frankfurter.app is down.** If frankfurter.app doesn't answer, “100 usd to brl” now asks allratestoday.com for the same European Central Bank rate instead of showing nothing. Nothing changes while frankfurter.app works.
 - **Speech always stays on your Mac.** On macOS 14 and 15, transcribing or captioning a language without an on-device speech model could send the audio to Apple for recognition. Menew never does that now: it asks you to download the language in System Settings › Keyboard › Dictation instead.
 - **Backups don't carry the MCP server.** A `.menew` backup no longer includes the MCP server settings and key, or the Claude plan limits option, so restoring someone else's backup can't turn them on.
 - **Safer uninstaller.** Leftovers are only looked for inside your Library folder, by names that clearly belong to the app you dropped. A badly made app can no longer make it suggest unrelated folders.

@@ -143,14 +143,20 @@ enum Calculator {
         return c.rate
     }
 
+    /// frankfurter.app primeiro; o segundo endereço devolve as mesmas cotações do BCE no mesmo formato e só é usado se o primeiro falhar
+    private static let rateHosts = ["https://api.frankfurter.app", "https://allratestoday.com/api/compat/frankfurter"]
+
     /// Cotação do Banco Central Europeu via frankfurter.app (sem conta nem chave)
     static func fetchRate(_ from: String, _ to: String) async -> Double? {
-        guard let url = URL(string: "https://api.frankfurter.app/latest?from=\(from)&to=\(to)"),
-              let (data, _) = try? await URLSession.shared.data(from: url),
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let rate = (json["rates"] as? [String: Double])?[to] else { return nil }
-        rates.withLock { $0["\(from)\(to)"] = RateCache(date: Date(), rate: rate) }
-        return rate
+        for host in rateHosts {
+            guard let url = URL(string: "\(host)/latest?from=\(from)&to=\(to)"),
+                  let (data, _) = try? await URLSession.shared.data(from: url),
+                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let rate = (json["rates"] as? [String: Double])?[to] else { continue }
+            rates.withLock { $0["\(from)\(to)"] = RateCache(date: Date(), rate: rate) }
+            return rate
+        }
+        return nil
     }
 
     static func currencyText(_ value: Double, _ code: String) -> String {
