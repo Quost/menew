@@ -13,6 +13,8 @@ final class HotKey {
     /// Os Ajustes podem ler isto para avisar o usuário.
     nonisolated(unsafe) private(set) static var failedIDs: Set<UInt32> = []
 
+    static func resetFailures() { failedIDs = [] }
+
     init(keyCode: UInt32, modifiers: UInt32, id: UInt32, handler: @escaping () -> Void) {
         Self.installHandlerOnce()
         Self.handlers[id] = handler
@@ -137,8 +139,25 @@ final class HotKeyCenter {
     var onRecording: (() -> Void)?
     private var hotKeys: [HotKey] = []
 
+    /// O id do atalho global de cada chave de preferência (o mesmo usado em `HotKey(id:)`)
+    static func hotKeyID(forKey key: String) -> UInt32? {
+        switch key {
+        case clipboardKey: 1
+        case menuKey: 2
+        case micKey: 3
+        case paletteKey: 4
+        case ocrKey: 5
+        case ScreenCapture.key: 6
+        case rewriteKey: 7
+        case MemoryStore.shortcutKey: 8
+        case RecordingStore.shortcutKey: 9
+        default: nil
+        }
+    }
+
     func register() {
         hotKeys = []   // libera os anteriores
+        HotKey.resetFailures()
         let clip = Shortcut.load(Self.clipboardKey, default: .clipboardDefault)
         let menu = Shortcut.load(Self.menuKey, default: .menuDefault)
         let mic = Shortcut.load(Self.micKey, default: .micDefault)
@@ -195,6 +214,8 @@ struct ShortcutRecorder: View {
     @State private var shortcut: Shortcut
     @State private var recording = false
     @State private var monitor: Any?
+    /// O macOS recusou esta combinação (normalmente outro app já a usa)
+    @State private var refused = false
 
     init(name: String, fallback: Shortcut) {
         self.name = name
@@ -214,13 +235,24 @@ struct ShortcutRecorder: View {
                     .glass(in: Capsule(), tint: recording ? Color.accentColor.opacity(0.18) : nil, interactive: true)
             }
             .buttonStyle(.plain)
+            if refused && !recording {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+                    .help(L("Outro app já usa este atalho. Escolha outra combinação."))
+                    .accessibilityLabel(L("Outro app já usa este atalho. Escolha outra combinação."))
+            }
             if shortcut != fallback && !recording {
                 Button { apply(fallback) } label: { Image(systemName: "arrow.uturn.backward") }
                     .buttonStyle(.plain).foregroundStyle(.secondary)
                     .help(L("Voltar ao padrão"))
             }
         }
+        .onAppear(perform: refreshRefused)
         .onDisappear { if recording { stop() } }
+    }
+
+    private func refreshRefused() {
+        refused = HotKeyCenter.hotKeyID(forKey: name).map { HotKey.failedIDs.contains($0) } ?? false
     }
 
     private func start() {
@@ -247,5 +279,6 @@ struct ShortcutRecorder: View {
         if let monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
         HotKeyCenter.shared.register()
+        refreshRefused()
     }
 }

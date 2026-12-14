@@ -5,6 +5,7 @@ Each version's section is shown in the in-app update window and on the GitHub re
 ## Unreleased
 
 ### Improved
+- **Shortcut conflicts are shown.** If another app already uses a shortcut you picked, a warning appears next to it in Settings, instead of the shortcut silently doing nothing.
 - **Saving to Memory no longer waits on the disk.** Menew writes the Memory file in the background, so the interface doesn't pause while it saves, and a failed save is now written to the local log instead of being ignored.
 - **Copying big screenshots no longer stutters.** Images you copy are now processed in the background, so a large screenshot doesn't freeze Menew or the menu bar for a moment. Very long texts (over a million characters, like a huge log) are no longer kept in the clipboard history.
 - **Reduce motion.** With **Reduce motion** on in System Settings › Accessibility › Display, Menew skips its sliding, spring and expanding animations.
