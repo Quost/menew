@@ -30,7 +30,7 @@ struct CleanCategory: Identifiable {
 }
 
 /// Dados crus da varredura (sem cores/textos), montados fora da thread principal
-private struct ScanResult: Sendable {
+struct ScanResult: Sendable {
     let id: String
     let review: Bool
     let items: [(URL, Int64)]
@@ -182,7 +182,7 @@ final class Cleaner: ObservableObject {
         .sorted { $0.1 > $1.1 }
     }
 
-    nonisolated private static func size(of url: URL) -> Int64 {
+    nonisolated static func size(of url: URL) -> Int64 {
         let keys: Set<URLResourceKey> = [.totalFileAllocatedSizeKey, .isRegularFileKey, .isDirectoryKey]
         guard let v = try? url.resourceValues(forKeys: keys) else { return 0 }
         if v.isDirectory != true { return Int64(v.totalFileAllocatedSize ?? 0) }
@@ -197,7 +197,7 @@ final class Cleaner: ObservableObject {
         return total
     }
 
-    nonisolated private static func oldDownloads(_ dir: URL) -> [(URL, Int64)] {
+    nonisolated static func oldDownloads(_ dir: URL) -> [(URL, Int64)] {
         let cutoff = Date().addingTimeInterval(-90 * 86_400)
         let keys: [URLResourceKey] = [.addedToDirectoryDateKey, .creationDateKey]
         let list = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: keys,
@@ -213,7 +213,7 @@ final class Cleaner: ObservableObject {
 
     /// Uma passada pela pasta pessoal (fora da Biblioteca, de Aplicativos e de pastas ocultas):
     /// arquivos acima de 250 MB e cópias idênticas de arquivos a partir de 1 MB
-    nonisolated private static func walkHome(_ home: URL) -> (large: [(URL, Int64)], duplicates: ScanResult) {
+    nonisolated static func walkHome(_ home: URL) -> (large: [(URL, Int64)], duplicates: ScanResult) {
         let largeLimit: Int64 = 250 * 1_048_576
         let dupMin = 1_048_576
         let keys: [URLResourceKey] = [.isRegularFileKey, .totalFileAllocatedSizeKey, .fileSizeKey, .fileResourceIdentifierKey,
@@ -263,7 +263,7 @@ final class Cleaner: ObservableObject {
     }
 
     /// SHA-256 do arquivo (ou dos primeiros `limit` bytes), lido aos poucos
-    nonisolated private static func digest(_ url: URL, limit: Int?) -> String? {
+    nonisolated static func digest(_ url: URL, limit: Int?) -> String? {
         guard let h = try? FileHandle(forReadingFrom: url) else { return nil }
         defer { try? h.close() }
         var hasher = SHA256()
