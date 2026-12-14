@@ -292,7 +292,7 @@ struct AIAnswerView: View {
             }
             ScrollView {
                 Text(model.failed ? L("A IA não conseguiu responder") : (model.text.isEmpty ? L("Pensando…") : model.text))
-                    .font(.system(size: 13)).lineSpacing(3)
+                    .font(Theme.Typo.bodyLarge).lineSpacing(3)
                     .foregroundStyle(model.text.isEmpty || model.failed ? .secondary : .primary)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)

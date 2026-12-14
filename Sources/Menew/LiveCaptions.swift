@@ -434,10 +434,10 @@ struct CaptionsView: View {
             .opacity(hover || !model.running ? 1 : 0.35)
 
             if let s = model.status {
-                Text(s).font(.system(size: 13)).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+                Text(s).font(Theme.Typo.bodyLarge).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
             }
             if !model.translated.isEmpty {
-                Text(model.original).font(.system(size: 13)).foregroundStyle(.white.opacity(0.6)).lineLimit(2)
+                Text(model.original).font(Theme.Typo.bodyLarge).foregroundStyle(.white.opacity(0.6)).lineLimit(2)
                 Text(model.translated).font(.system(size: 20, weight: .semibold)).lineLimit(2)
             } else {
                 Text(model.original.isEmpty ? (model.running ? L("Ouvindo…") : " ") : model.original)

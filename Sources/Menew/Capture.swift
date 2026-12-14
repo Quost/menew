@@ -346,7 +346,7 @@ struct CaptureEditor: View {
                 .background(Circle().fill(Color.primary.opacity(0.06)))
                 .help(L("Arraste para outro app"))
                 .onDrag(dragProvider)
-            Text(L("Arraste para outro app")).font(.system(size: 11)).foregroundStyle(.secondary)
+            Text(L("Arraste para outro app")).font(Theme.Typo.small).foregroundStyle(.secondary)
             Spacer(minLength: 4)
             PillButton(title: L("Copiar texto"), icon: "text.viewfinder") {
                 let img = doc.image

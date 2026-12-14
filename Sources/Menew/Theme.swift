@@ -12,6 +12,32 @@ func withMotion<Result>(_ animation: Animation? = .default, _ body: () throws ->
 }
 
 enum Theme {
+    /// Tipografia: os tamanhos que o app já usa, com nome. Troque aqui e o app inteiro muda.
+    /// (Não chame de `Text`: dentro do `Theme` isso esconderia o `Text` do SwiftUI.)
+    enum Typo {
+        static let micro = Font.system(size: 10)
+        static let small = Font.system(size: 11)
+        static let body = Font.system(size: 12)
+        static let bodyLarge = Font.system(size: 13)
+        static let title = Font.system(size: 15)
+    }
+
+    /// Espaçamento: escala de 4 pt
+    enum Space {
+        static let xs: CGFloat = 4
+        static let s: CGFloat = 8
+        static let m: CGFloat = 12
+        static let l: CGFloat = 16
+        static let xl: CGFloat = 24
+    }
+
+    /// Cantos arredondados
+    enum Radius {
+        static let small: CGFloat = 6
+        static let medium: CGFloat = 10
+        static let large: CGFloat = 14
+    }
+
     static let indigo = Color(red: 0.36, green: 0.42, blue: 1.0)
     static let violet = Color(red: 0.62, green: 0.25, blue: 0.95)
     static let brand = LinearGradient(colors: [indigo, violet], startPoint: .topLeading, endPoint: .bottomTrailing)

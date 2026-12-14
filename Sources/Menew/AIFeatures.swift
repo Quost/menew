@@ -97,14 +97,14 @@ struct AISettingsSection: View {
                         Image(systemName: f.icon).font(.system(size: 12, weight: .medium)).foregroundStyle(.pink).frame(width: 18).padding(.top, 2)
                         VStack(alignment: .leading, spacing: 2) {
                             HStack(spacing: 6) {
-                                Text(f.title).font(.system(size: 13))
+                                Text(f.title).font(Theme.Typo.bodyLarge)
                                 if !f.needsAppleIntelligence {
                                     Text(L("sem Apple Intelligence")).font(.system(size: 9.5, weight: .semibold)).foregroundStyle(.secondary)
                                         .padding(.horizontal, 5).padding(.vertical, 1)
                                         .background(Capsule().fill(Color.primary.opacity(0.07)))
                                 }
                             }
-                            Text(f.howTo).font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                            Text(f.howTo).font(Theme.Typo.small).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: 8)
                         Toggle(f.title, isOn: Binding(get: { states[f] ?? true }, set: { states[f] = $0; AIFeature.set(f, $0) }))

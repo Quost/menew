@@ -445,7 +445,7 @@ private struct IntentsShowcase: View {
                 HStack(alignment: .top, spacing: 8) {
                     Image(systemName: "waveform.circle.fill").font(.system(size: 22)).foregroundStyle(.linearGradient(colors: [.pink, .purple, .blue], startPoint: .topLeading, endPoint: .bottomTrailing))
                     Text(L("CPU em %@, memória em %@, %@ livres no disco", "18%", "64%", "182 GB") + L(" e bateria em %@", "82%") + ".")
-                        .font(.system(size: 13)).fixedSize(horizontal: false, vertical: true)
+                        .font(Theme.Typo.bodyLarge).fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, 12).padding(.vertical, 8)
                         .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.primary.opacity(0.07)))
                     Spacer(minLength: 0)
@@ -473,7 +473,7 @@ private struct IntentsShowcase: View {
                 VStack(spacing: 0) {
                     HStack(spacing: 8) {
                         Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                        Text(L("ata da reunião")).font(.system(size: 15))
+                        Text(L("ata da reunião")).font(Theme.Typo.title)
                         Spacer()
                     }
                     .padding(10)
@@ -483,7 +483,7 @@ private struct IntentsShowcase: View {
                             .frame(width: 28, height: 28).background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.yellow.gradient))
                         VStack(alignment: .leading, spacing: 1) {
                             Text(L("Ata da reunião de produto")).font(.system(size: 13, weight: .medium))
-                            Text(L("Nota do Menew")).font(.system(size: 11)).foregroundStyle(.secondary)
+                            Text(L("Nota do Menew")).font(Theme.Typo.small).foregroundStyle(.secondary)
                         }
                         Spacer()
                     }

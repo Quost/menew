@@ -94,6 +94,7 @@ private let table: [String: [String]] = [
     "Ajustes": ["Settings", "Einstellungen", "Ajustes", "设置"],
     "Ajustes…": ["Settings…", "Einstellungen…", "Ajustes…", "设置…"],
     "Voltar": ["Back", "Zurück", "Atrás", "返回"],
+    "Outro app já usa este atalho. Escolha outra combinação.": ["Another app already uses this shortcut. Pick a different combination.", "Eine andere App verwendet dieses Tastenkürzel bereits. Wähle eine andere Kombination.", "Otra app ya usa este atajo. Elige otra combinación.", "其他应用已在使用此快捷键，请换一个组合。"],
     "Sair do Menew": ["Quit Menew", "Menew beenden", "Salir de Menew", "退出 Menew"],
 
     // Sistema

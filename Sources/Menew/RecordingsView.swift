@@ -121,7 +121,7 @@ struct RecordingsView: View {
                 case .ready: if !r.tasks.isEmpty { Text(r.tasks.count == 1 ? L("1 tarefa") : L("%d tarefas", r.tasks.count)) }
                 }
             }
-            .font(.system(size: 11)).foregroundStyle(.secondary).monospacedDigit()
+            .font(Theme.Typo.small).foregroundStyle(.secondary).monospacedDigit()
             if !r.tags.isEmpty {
                 HStack(spacing: 4) { ForEach(r.tags.prefix(3), id: \.self) { MemoryTag($0) } }
             }
@@ -151,7 +151,7 @@ struct RecordingsView: View {
             Text(L("Grave reuniões, ideias e anotações em voz")).font(.system(size: 13, weight: .semibold)).multilineTextAlignment(.center)
             Text(L("Aperte %@ para começar e parar. O Mac transcreve e a IA escreve a ata, com tarefas e etiquetas.",
                    Shortcut.load(RecordingStore.shortcutKey, default: .recordingDefault).display))
-                .font(.system(size: 12)).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                .font(Theme.Typo.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -173,7 +173,7 @@ struct RecordingDetail: View {
                         if rec.duration > 0 { Text("· " + RecordingStore.clock(rec.duration)) }
                         if !rec.people.isEmpty { Text("· " + rec.people.joined(separator: ", ")).lineLimit(1) }
                     }
-                    .font(.system(size: 12)).foregroundStyle(.secondary)
+                    .font(Theme.Typo.body).foregroundStyle(.secondary)
                     if !rec.tags.isEmpty { FlowTags(tags: rec.tags).padding(.top, 2) }
                 }
                 if let v = rec.video, FileManager.default.fileExists(atPath: v) {
@@ -210,7 +210,7 @@ struct RecordingDetail: View {
                 if let theme = rec.theme, !theme.isEmpty {
                     section(L("Tema central")) { Text(theme).font(.system(size: 13, weight: .medium)).textSelection(.enabled) }
                 }
-                if !rec.summary.isEmpty { section(L("Resumo")) { Text(rec.summary).font(.system(size: 13)).textSelection(.enabled) } }
+                if !rec.summary.isEmpty { section(L("Resumo")) { Text(rec.summary).font(Theme.Typo.bodyLarge).textSelection(.enabled) } }
                 if let topics = rec.topics, !topics.isEmpty {
                     section(L("Tópicos discutidos")) {
                         ForEach(topics) { t in
@@ -247,11 +247,11 @@ struct RecordingDetail: View {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(t.text).font(.system(size: 12.5)).strikethrough(t.done)
                                     let meta = [t.owner, t.due].compactMap { $0 }.joined(separator: " · ")
-                                    if !meta.isEmpty { Text(meta).font(.system(size: 11)).foregroundStyle(.secondary) }
+                                    if !meta.isEmpty { Text(meta).font(Theme.Typo.small).foregroundStyle(.secondary) }
                                 }
                                 Spacer(minLength: 4)
                                 if t.reminder {
-                                    Label(L("No Lembretes"), systemImage: "checklist").font(.system(size: 11)).foregroundStyle(.secondary)
+                                    Label(L("No Lembretes"), systemImage: "checklist").font(Theme.Typo.small).foregroundStyle(.secondary)
                                 } else {
                                     Button(L("Lembrete")) { Task { await store.remind(rec.id, t.id) } }
                                         .buttonStyle(.plain).font(.system(size: 11.5, weight: .semibold)).foregroundStyle(Color.accentColor)
@@ -280,7 +280,7 @@ struct RecordingDetail: View {
                 }
                 if !rec.transcript.isEmpty {
                     DisclosureGroup(isExpanded: $showTranscript) {
-                        Text(rec.transcript).font(.system(size: 12)).foregroundStyle(.secondary).textSelection(.enabled)
+                        Text(rec.transcript).font(Theme.Typo.body).foregroundStyle(.secondary).textSelection(.enabled)
                             .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 6)
                     } label: {
                         Text(L("Transcrição")).font(.system(size: 12, weight: .semibold))
@@ -372,7 +372,7 @@ struct AboutMeSection: View {
 
     private func field(_ title: String, _ value: Binding<String>, _ hint: String) -> some View {
         HStack(spacing: 10) {
-            Text(title).font(.system(size: 13)).frame(width: 130, alignment: .leading)
+            Text(title).font(Theme.Typo.bodyLarge).frame(width: 130, alignment: .leading)
             TextField(hint, text: value).textFieldStyle(.roundedBorder).font(.system(size: 12.5))
         }
         .padding(.horizontal, 12).padding(.vertical, 8)
@@ -413,7 +413,7 @@ struct RecordingsInNotes: View {
                     Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
                     TextField(L("Buscar nas gravações"), text: $query).textFieldStyle(.plain)
                     Button { oldestFirst.toggle() } label: {
-                        Label(oldestFirst ? L("Mais antigas") : L("Mais novas"), systemImage: "arrow.up.arrow.down").font(.system(size: 11))
+                        Label(oldestFirst ? L("Mais antigas") : L("Mais novas"), systemImage: "arrow.up.arrow.down").font(Theme.Typo.small)
                     }
                     .buttonStyle(.plain).foregroundStyle(.secondary)
                 }
@@ -455,7 +455,7 @@ struct RecordingsInNotes: View {
                             }
                             .buttonStyle(.plain)
                         }
-                        if list.isEmpty { Text(L("Nada encontrado")).font(.system(size: 12)).foregroundStyle(.secondary).padding(.top, 8) }
+                        if list.isEmpty { Text(L("Nada encontrado")).font(Theme.Typo.body).foregroundStyle(.secondary).padding(.top, 8) }
                     }
                 }
                 .scrollIndicators(.never)

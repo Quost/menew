@@ -46,7 +46,7 @@ struct ShareSecretView: View {
         VStack(spacing: 8) {
             HStack(spacing: 8) {
                 IconButton(icon: "chevron.left", help: L("Voltar"), action: onClose)
-                Image(systemName: "paperplane.fill").font(.system(size: 11)).foregroundStyle(Theme.violet)
+                Image(systemName: "paperplane.fill").font(Theme.Typo.small).foregroundStyle(Theme.violet)
                 Text(L("Compartilhar «%@»", title)).font(.system(size: 13, weight: .semibold)).lineLimit(1)
                 Spacer()
             }
@@ -75,7 +75,7 @@ struct ShareSecretView: View {
                 .background(ViewAnchor(ref: anchor))
                 .disabled(!ready || working).opacity(ready ? 1 : 0.5)
             }
-            .font(.system(size: 11))
+            .font(Theme.Typo.small)
         }
         .onAppear(perform: load)
     }
@@ -101,7 +101,7 @@ struct ShareSecretView: View {
         VStack(alignment: .leading, spacing: 6) {
             section(L("O que vai"))
             if fields.isEmpty {
-                Text(L("Esta nota não tem campos preenchidos.")).font(.system(size: 12)).foregroundStyle(.secondary)
+                Text(L("Esta nota não tem campos preenchidos.")).font(Theme.Typo.body).foregroundStyle(.secondary)
             }
             ForEach(fields) { f in
                 Toggle(isOn: Binding(get: { included.contains(f.id) },
@@ -150,7 +150,7 @@ struct ShareSecretView: View {
             HStack(spacing: 8) {
                 Image(systemName: on ? "largecircle.fill.circle" : "circle")
                     .foregroundStyle(on ? Theme.violet : .secondary)
-                Image(systemName: icon).font(.system(size: 13)).foregroundStyle(Theme.violet.opacity(0.85)).frame(width: 18)
+                Image(systemName: icon).font(Theme.Typo.bodyLarge).foregroundStyle(Theme.violet.opacity(0.85)).frame(width: 18)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title).font(.system(size: 12.5, weight: .medium)).lineLimit(1)
                     Text(detail).font(.system(size: 10.5)).foregroundStyle(.secondary).lineLimit(1)
@@ -183,7 +183,7 @@ struct ShareSecretView: View {
             VStack(spacing: 6) {
                 Image(systemName: "lock.doc.fill").font(.system(size: 34)).foregroundStyle(Theme.violet.gradient)
                 Text(file.lastPathComponent).font(.system(size: 12.5, weight: .semibold)).lineLimit(1).truncationMode(.middle)
-                Text(L("Também dá para arrastar para um chat ou e-mail")).font(.system(size: 11)).foregroundStyle(.secondary)
+                Text(L("Também dá para arrastar para um chat ou e-mail")).font(Theme.Typo.small).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
@@ -194,11 +194,11 @@ struct ShareSecretView: View {
 
             if let chosen {
                 Label(L("Só %@ consegue abrir este arquivo.", chosen.name), systemImage: "person.badge.key.fill")
-                    .font(.system(size: 12)).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+                    .font(Theme.Typo.body).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                     .card(padding: 12)
             } else {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(L("Quem receber vai precisar desta senha:")).font(.system(size: 12)).foregroundStyle(.secondary)
+                    Text(L("Quem receber vai precisar desta senha:")).font(Theme.Typo.body).foregroundStyle(.secondary)
                     HStack {
                         Text(passphrase).font(.system(size: 16, weight: .semibold, design: .monospaced)).textSelection(.enabled)
                         Spacer()
@@ -209,7 +209,7 @@ struct ShareSecretView: View {
                 .card(padding: 12)
             }
             Button { NSWorkspace.shared.activateFileViewerSelecting([file]) } label: {
-                Label(L("Mostrar no Finder"), systemImage: "folder").font(.system(size: 12))
+                Label(L("Mostrar no Finder"), systemImage: "folder").font(Theme.Typo.body)
             }
             .buttonStyle(.plain).foregroundStyle(.secondary)
             if failed { warning(L("Não deu para criar o arquivo")) }
@@ -321,7 +321,7 @@ struct ShareCenterView: View {
                     Spacer()
                     if hovering == c.id {
                         Button { keys.remove(c.id) } label: {
-                            Image(systemName: "trash").font(.system(size: 12)).foregroundStyle(.secondary)
+                            Image(systemName: "trash").font(Theme.Typo.body).foregroundStyle(.secondary)
                         }
                         .buttonStyle(.plain).help(L("Remover contato"))
                     }
@@ -371,7 +371,7 @@ struct AddContactForm: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(L("Cole o código ou a mensagem que a pessoa mandou."))
-                .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                .font(Theme.Typo.small).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             TextField(L("Cole o código Menew da pessoa"), text: $code)
                 .textFieldStyle(.plain).font(.system(size: 12, design: .monospaced)).glassField()
                 .focused($focused)
@@ -437,7 +437,7 @@ struct ImportSecretView: View {
         VStack(spacing: 8) {
             HStack(spacing: 8) {
                 IconButton(icon: "chevron.left", help: L("Descartar")) { onDone(nil) }
-                Image(systemName: "lock.doc.fill").font(.system(size: 11)).foregroundStyle(Theme.violet)
+                Image(systemName: "lock.doc.fill").font(Theme.Typo.small).foregroundStyle(Theme.violet)
                 Text(L("Segredo recebido")).font(.system(size: 13, weight: .semibold))
                 Spacer()
             }
@@ -445,7 +445,7 @@ struct ImportSecretView: View {
                 VStack(spacing: 10) {
                     HStack(spacing: 8) {
                         Image(systemName: "doc.fill").foregroundStyle(.secondary)
-                        Text(url.lastPathComponent).font(.system(size: 12)).lineLimit(1).truncationMode(.middle)
+                        Text(url.lastPathComponent).font(Theme.Typo.body).lineLimit(1).truncationMode(.middle)
                         Spacer()
                     }
                     .card(padding: 10)
@@ -462,7 +462,7 @@ struct ImportSecretView: View {
                     Spacer()
                     PillButton(title: L("Salvar nas notas"), icon: "square.and.arrow.down", primary: true, action: save)
                 }
-                .font(.system(size: 11))
+                .font(Theme.Typo.small)
             }
         }
         .onAppear(perform: read)
@@ -483,7 +483,7 @@ struct ImportSecretView: View {
         } else if env?.mode == .passphrase {
             VStack(alignment: .leading, spacing: 8) {
                 section(L("Senha"))
-                Text(L("Digite a senha que a pessoa te passou.")).font(.system(size: 12)).foregroundStyle(.secondary)
+                Text(L("Digite a senha que a pessoa te passou.")).font(Theme.Typo.body).foregroundStyle(.secondary)
                 HStack(spacing: 8) {
                     TextField("xxxx-xxxx-xxxx-xxxx", text: $passphrase)
                         .textFieldStyle(.plain).font(.system(size: 14, design: .monospaced)).glassField()
@@ -515,16 +515,16 @@ struct ImportSecretView: View {
                         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.primary.opacity(0.045)))
                     }
                 } else {
-                    Text(L("Nota protegida · %d caracteres", s.text.count)).font(.system(size: 12)).foregroundStyle(.secondary)
+                    Text(L("Nota protegida · %d caracteres", s.text.count)).font(Theme.Typo.body).foregroundStyle(.secondary)
                 }
             }
             .card(padding: 12)
             // Remetente fora dos contatos: dá para guardar para responder depois
             if known == nil, let sender {
                 VStack(alignment: .leading, spacing: 6) {
-                    Toggle(L("Salvar nos contatos"), isOn: $saveContact).toggleStyle(.checkbox).font(.system(size: 12))
+                    Toggle(L("Salvar nos contatos"), isOn: $saveContact).toggleStyle(.checkbox).font(Theme.Typo.body)
                     Text(L("Assim você manda coisas para essa pessoa sem precisar de senha."))
-                        .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        .font(Theme.Typo.small).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     if saveContact {
                         TextField(L("Nome"), text: $contactName).textFieldStyle(.plain).font(.system(size: 12.5)).glassField()
                     }
@@ -626,7 +626,7 @@ private func section(_ title: String) -> some View {
 
 private func warning(_ text: String) -> some View {
     Label(text, systemImage: "exclamationmark.triangle.fill")
-        .font(.system(size: 11)).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+        .font(Theme.Typo.small).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
 }
 
 private func smallButton(_ icon: String, help: String, action: @escaping () -> Void) -> some View {

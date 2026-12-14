@@ -176,7 +176,7 @@ struct MemoryAnswerView: View {
                     Text(L("A IA não conseguiu responder agora.")).font(.system(size: 12.5)).foregroundStyle(.orange)
                 } else {
                     Text((try? AttributedString(markdown: ask.answer, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(ask.answer))
-                        .font(.system(size: 13)).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
+                        .font(Theme.Typo.bodyLarge).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                 }
                 if !ask.sources.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
@@ -184,8 +184,8 @@ struct MemoryAnswerView: View {
                             Button { ask.open(s) } label: {
                                 HStack(spacing: 6) {
                                     Text("[\(i + 1)]").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.violet).monospacedDigit()
-                                    Text(s.title).font(.system(size: 12)).lineLimit(1)
-                                    Text(s.detail).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                                    Text(s.title).font(Theme.Typo.body).lineLimit(1)
+                                    Text(s.detail).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
                                     Spacer(minLength: 0)
                                 }
                                 .contentShape(Rectangle())

@@ -255,7 +255,7 @@ struct DiagnosisView: View {
                         .padding(12).glass()
                     }
                     if let note = model.aiNote {
-                        Text(note).font(.system(size: 11)).foregroundStyle(.secondary)
+                        Text(note).font(Theme.Typo.small).foregroundStyle(.secondary)
                     }
                 }
             }

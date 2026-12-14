@@ -181,8 +181,8 @@ struct SensorsCard: View {
             if let b = sensors.battery { row(L("Bateria"), b, detail: nil) }
             ForEach(Array(sensors.fans.enumerated()), id: \.offset) { i, f in
                 HStack(spacing: 8) {
-                    Image(systemName: "fan.fill").font(.system(size: 11)).foregroundStyle(.secondary).frame(width: 16)
-                    Text(sensors.fans.count > 1 ? L("Ventoinha %d", i + 1) : L("Ventoinha")).font(.system(size: 12))
+                    Image(systemName: "fan.fill").font(Theme.Typo.small).foregroundStyle(.secondary).frame(width: 16)
+                    Text(sensors.fans.count > 1 ? L("Ventoinha %d", i + 1) : L("Ventoinha")).font(Theme.Typo.body)
                     Spacer(minLength: 6)
                     bar(f.max > 0 ? (f.rpm - f.min) / max(1, f.max - f.min) : 0, .blue)
                     Text(L("%d rpm", Int(f.rpm))).font(.system(size: 12, weight: .semibold)).monospacedDigit().frame(width: 74, alignment: .trailing)
@@ -217,7 +217,7 @@ struct SensorsCard: View {
     private func row(_ title: String, _ c: Double, detail: String?) -> some View {
         HStack(spacing: 8) {
             Circle().fill(Sensors.color(c)).frame(width: 7, height: 7).frame(width: 16)
-            Text(title).font(.system(size: 12))
+            Text(title).font(Theme.Typo.body)
             if let detail { Text(detail).font(.system(size: 10.5)).foregroundStyle(.tertiary) }
             Spacer(minLength: 6)
             bar(min(1, max(0, (c - 25) / 80)), Sensors.color(c))

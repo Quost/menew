@@ -156,7 +156,7 @@ struct NowPlayingRow: View {
                             Text(track.title).font(.system(size: 12.5, weight: .semibold)).lineLimit(1)
                         }
                         Text([track.artist, track.album].filter { !$0.isEmpty }.joined(separator: " · "))
-                            .font(.system(size: 11)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                            .font(Theme.Typo.small).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
                     }
                     Spacer(minLength: 4)
                 }

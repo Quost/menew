@@ -143,7 +143,7 @@ struct FocusCard: View {
                 .background(Circle().fill(Color.red.opacity(0.15)))
             VStack(alignment: .leading, spacing: 1) {
                 Text(L("Timer de foco")).font(.system(size: 12.5, weight: .semibold))
-                Text(L("Com pausa no fim")).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                Text(L("Com pausa no fim")).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 4)
             PillButton(title: L("25 min"), icon: "play.fill", primary: true) { focus.start(minutes: 25) }

@@ -92,7 +92,7 @@ struct DiskHealthRow: View {
                     Spacer(minLength: 4)
                     if let model = health.model { Text(model).font(.system(size: 10.5)).foregroundStyle(.tertiary).lineLimit(1) }
                 }
-                .font(.system(size: 11))
+                .font(Theme.Typo.small)
             }
         }
         .onAppear { health.load() }

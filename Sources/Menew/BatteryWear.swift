@@ -144,7 +144,7 @@ struct BatteryWearCard: View {
             }
             if s.daysWithData == 0 {
                 Text(L("Começa a contar agora: conforme você usa o Mac fora da tomada, aparecem aqui os ciclos de cada dia, as horas que mais gastam e os apps."))
-                    .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    .font(Theme.Typo.body).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             } else {
                 headline(s)
                 cyclesChart
@@ -163,11 +163,11 @@ struct BatteryWearCard: View {
     private func headline(_ s: BatteryWear.Summary) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 14) {
             VStack(alignment: .leading, spacing: 1) {
-                Text(L("Esta semana")).font(.system(size: 10)).foregroundStyle(.secondary)
+                Text(L("Esta semana")).font(Theme.Typo.micro).foregroundStyle(.secondary)
                 Text(L("%@ ciclos", Self.fmt(s.week))).font(.system(size: 17, weight: .bold, design: .rounded)).monospacedDigit()
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text(L("No ritmo de")).font(.system(size: 10)).foregroundStyle(.secondary)
+                Text(L("No ritmo de")).font(Theme.Typo.micro).foregroundStyle(.secondary)
                 Text(L("~%d por mês", Int(s.perMonth.rounded()))).font(.system(size: 13, weight: .semibold)).monospacedDigit()
             }
             Spacer(minLength: 0)
@@ -230,7 +230,7 @@ struct BatteryWearCard: View {
         return VStack(alignment: .leading, spacing: 6) {
             Text(L("Apps que mais gastaram fora da tomada (7 dias)")).font(.system(size: 11, weight: .semibold))
             if top.isEmpty {
-                Text(L("Aparece depois de usar o Mac fora da tomada.")).font(.system(size: 11)).foregroundStyle(.tertiary)
+                Text(L("Aparece depois de usar o Mac fora da tomada.")).font(Theme.Typo.small).foregroundStyle(.tertiary)
             } else {
                 ForEach(top, id: \.app) { row in
                     HStack(spacing: 8) {
@@ -256,7 +256,7 @@ struct BatteryWearCard: View {
                 stat(L("Abaixo de 20%"), L("%d vezes", s.lowCount), warn: s.lowCount >= 3)
             }
             if let tip = tip(s) {
-                Label(tip, systemImage: "lightbulb").font(.system(size: 11)).foregroundStyle(.secondary)
+                Label(tip, systemImage: "lightbulb").font(Theme.Typo.small).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -264,7 +264,7 @@ struct BatteryWearCard: View {
 
     private func stat(_ title: String, _ value: String, warn: Bool) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(title).font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            Text(title).font(Theme.Typo.micro).foregroundStyle(.secondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
             Text(value).font(.system(size: 13, weight: .semibold)).monospacedDigit().foregroundStyle(warn ? .orange : .primary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

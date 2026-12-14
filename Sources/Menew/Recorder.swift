@@ -323,7 +323,7 @@ private struct RecordingControl: View {
                     Text(String(format: "%d:%02d", s / 60, s % 60)).font(.system(size: 12.5, weight: .semibold)).monospacedDigit()
                 }
                 Divider().frame(height: 14)
-                Image(systemName: "stop.fill").font(.system(size: 11))
+                Image(systemName: "stop.fill").font(Theme.Typo.small)
                 Text(L("Parar")).font(.system(size: 12.5, weight: .semibold))
             }
             .padding(.horizontal, 14)

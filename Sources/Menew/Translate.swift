@@ -105,7 +105,7 @@ struct TranslateView: View {
             ScrollView {
                 Text(model.failed ? L("Não deu para traduzir. Confira se o idioma foi baixado em Ajustes do Sistema → Geral → Idioma e Região → Idiomas de Tradução.")
                      : (model.result.isEmpty ? L("Traduzindo…") : model.result))
-                    .font(.system(size: 13)).lineSpacing(3)
+                    .font(Theme.Typo.bodyLarge).lineSpacing(3)
                     .foregroundStyle(model.result.isEmpty ? .secondary : .primary)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)

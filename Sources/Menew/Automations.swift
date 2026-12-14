@@ -399,7 +399,7 @@ struct AutomationsSection: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(r.trigger.title).font(.system(size: 12.5, weight: .medium)).lineLimit(1)
                 Text(r.actions.isEmpty ? L("Nenhuma ação") : r.actions.map(\.title).joined(separator: " · "))
-                    .font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                    .font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 4)
             IconButton(icon: "pencil", help: L("Editar automação")) { editing = r.id }
@@ -584,7 +584,7 @@ struct AutomationEditor: View {
             if !MeetingStore.shared.isOn {
                 RowDivider()
                 Text(L("Ligue “Mostrar a próxima reunião” em Ajustes → Calendário para este gatilho funcionar."))
-                    .font(.system(size: 11)).foregroundStyle(.orange)
+                    .font(Theme.Typo.small).foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 12).padding(.vertical, 8)
             }
@@ -606,7 +606,7 @@ struct AutomationEditor: View {
             }
         case .wake:
             Text(L("Ao voltar do repouso, por exemplo quando você abre a tampa."))
-                .font(.system(size: 11)).foregroundStyle(.secondary)
+                .font(Theme.Typo.small).foregroundStyle(.secondary)
                 .padding(.horizontal, 12).padding(.vertical, 8)
         }
     }

@@ -127,8 +127,8 @@ struct SettingsWindowView: View {
         HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 6) {
-                    Image(systemName: "magnifyingglass").font(.system(size: 12)).foregroundStyle(.secondary)
-                    TextField(L("Buscar"), text: $query).textFieldStyle(.plain).font(.system(size: 13))
+                    Image(systemName: "magnifyingglass").font(Theme.Typo.body).foregroundStyle(.secondary)
+                    TextField(L("Buscar"), text: $query).textFieldStyle(.plain).font(Theme.Typo.bodyLarge)
                     if !query.isEmpty {
                         Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
                             .buttonStyle(.plain).foregroundStyle(.tertiary)
@@ -145,7 +145,7 @@ struct SettingsWindowView: View {
                                     Image(systemName: c.icon).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
                                         .frame(width: 22, height: 22)
                                         .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(c.color.gradient))
-                                    Text(c.title).font(.system(size: 13)).lineLimit(1)
+                                    Text(c.title).font(Theme.Typo.bodyLarge).lineLimit(1)
                                     Spacer(minLength: 0)
                                 }
                                 .padding(.horizontal, 8).padding(.vertical, 5)
@@ -155,7 +155,7 @@ struct SettingsWindowView: View {
                             .buttonStyle(.plain)
                         }
                         if visible.isEmpty {
-                            Text(L("Nada encontrado")).font(.system(size: 12)).foregroundStyle(.secondary).padding(.top, 8)
+                            Text(L("Nada encontrado")).font(Theme.Typo.body).foregroundStyle(.secondary).padding(.top, 8)
                         }
                     }
                 }

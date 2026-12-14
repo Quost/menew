@@ -805,7 +805,7 @@ struct PaletteView: View {
                 Spacer()
                 Text("Menew").foregroundStyle(.tertiary)
             }
-            .font(.system(size: 11))
+            .font(Theme.Typo.small)
             .padding(.horizontal, 16).padding(.vertical, 9)
         }
         .id(language)
@@ -832,12 +832,12 @@ struct PaletteRow: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(item.title).font(.system(size: 13.5, weight: .medium)).lineLimit(1)
                 if let s = item.subtitle, !s.isEmpty {
-                    Text(s).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                    Text(s).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
             Spacer(minLength: 8)
             if let k = item.shortcut { Keycap(text: k) }
-            Text(item.kind.label).font(.system(size: 11)).foregroundStyle(.tertiary)
+            Text(item.kind.label).font(Theme.Typo.small).foregroundStyle(.tertiary)
             if index < 9 {
                 Text("⌘\(index + 1)").font(.system(size: 10.5, design: .rounded)).foregroundStyle(.tertiary)
                     .frame(width: 24, alignment: .trailing)

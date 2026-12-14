@@ -30,7 +30,7 @@ struct CleanCategory: Identifiable {
 }
 
 /// Dados crus da varredura (sem cores/textos), montados fora da thread principal
-private struct ScanResult: Sendable {
+struct ScanResult: Sendable {
     let id: String
     let review: Bool
     let items: [(URL, Int64)]
@@ -182,7 +182,7 @@ final class Cleaner: ObservableObject {
         .sorted { $0.1 > $1.1 }
     }
 
-    nonisolated private static func size(of url: URL) -> Int64 {
+    nonisolated static func size(of url: URL) -> Int64 {
         let keys: Set<URLResourceKey> = [.totalFileAllocatedSizeKey, .isRegularFileKey, .isDirectoryKey]
         guard let v = try? url.resourceValues(forKeys: keys) else { return 0 }
         if v.isDirectory != true { return Int64(v.totalFileAllocatedSize ?? 0) }
@@ -197,7 +197,7 @@ final class Cleaner: ObservableObject {
         return total
     }
 
-    nonisolated private static func oldDownloads(_ dir: URL) -> [(URL, Int64)] {
+    nonisolated static func oldDownloads(_ dir: URL) -> [(URL, Int64)] {
         let cutoff = Date().addingTimeInterval(-90 * 86_400)
         let keys: [URLResourceKey] = [.addedToDirectoryDateKey, .creationDateKey]
         let list = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: keys,
@@ -213,7 +213,7 @@ final class Cleaner: ObservableObject {
 
     /// Uma passada pela pasta pessoal (fora da Biblioteca, de Aplicativos e de pastas ocultas):
     /// arquivos acima de 250 MB e cópias idênticas de arquivos a partir de 1 MB
-    nonisolated private static func walkHome(_ home: URL) -> (large: [(URL, Int64)], duplicates: ScanResult) {
+    nonisolated static func walkHome(_ home: URL) -> (large: [(URL, Int64)], duplicates: ScanResult) {
         let largeLimit: Int64 = 250 * 1_048_576
         let dupMin = 1_048_576
         let keys: [URLResourceKey] = [.isRegularFileKey, .totalFileAllocatedSizeKey, .fileSizeKey, .fileResourceIdentifierKey,
@@ -263,7 +263,7 @@ final class Cleaner: ObservableObject {
     }
 
     /// SHA-256 do arquivo (ou dos primeiros `limit` bytes), lido aos poucos
-    nonisolated private static func digest(_ url: URL, limit: Int?) -> String? {
+    nonisolated static func digest(_ url: URL, limit: Int?) -> String? {
         guard let h = try? FileHandle(forReadingFrom: url) else { return nil }
         defer { try? h.close() }
         var hasher = SHA256()
@@ -326,9 +326,9 @@ struct CleanerView: View {
                         ForEach(cleaner.memoryHogs, id: \.app.processIdentifier) { hog in
                             HStack(spacing: 8) {
                                 if let icon = hog.app.icon { Image(nsImage: icon).resizable().frame(width: 18, height: 18) }
-                                Text(hog.app.localizedName ?? "?").font(.system(size: 12)).lineLimit(1)
+                                Text(hog.app.localizedName ?? "?").font(Theme.Typo.body).lineLimit(1)
                                 Spacer()
-                                Text(Fmt.mem(UInt64(hog.mb) * 1_048_576)).font(.system(size: 11)).foregroundStyle(.secondary).monospacedDigit()
+                                Text(Fmt.mem(UInt64(hog.mb) * 1_048_576)).font(Theme.Typo.small).foregroundStyle(.secondary).monospacedDigit()
                                 Button(L("Encerrar")) {
                                     hog.app.terminate()
                                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { cleaner.refreshMemory() }
@@ -351,7 +351,7 @@ struct CleanerView: View {
     private func progress(_ text: String) -> some View {
         VStack(spacing: 12) {
             ProgressView()
-            Text(text).font(.system(size: 13)).foregroundStyle(.secondary)
+            Text(text).font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -361,7 +361,7 @@ struct CleanerView: View {
             if cleaner.categories.isEmpty {
                 VStack(spacing: 10) {
                     Image(systemName: "checkmark.seal.fill").font(.system(size: 34)).foregroundStyle(.green)
-                    Text(L("Nada para limpar. Tudo em ordem!")).font(.system(size: 13)).foregroundStyle(.secondary)
+                    Text(L("Nada para limpar. Tudo em ordem!")).font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
                     PillButton(title: L("Voltar")) { cleaner.reset() }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -435,13 +435,13 @@ struct CleanerView: View {
                                 if c.review {
                                     Text(item.note.map { L("Cópia de %@", $0) } ?? item.url.deletingLastPathComponent().path
                                         .replacingOccurrences(of: NSHomeDirectory(), with: "~"))
-                                        .font(.system(size: 10)).foregroundStyle(.tertiary).lineLimit(1).truncationMode(.middle)
+                                        .font(Theme.Typo.micro).foregroundStyle(.tertiary).lineLimit(1).truncationMode(.middle)
                                 }
                             }
                             Spacer()
-                            Text(Fmt.bytes(item.size)).font(.system(size: 11)).foregroundStyle(.secondary).monospacedDigit()
+                            Text(Fmt.bytes(item.size)).font(Theme.Typo.small).foregroundStyle(.secondary).monospacedDigit()
                             Button { NSWorkspace.shared.activateFileViewerSelecting([item.url]) } label: {
-                                Image(systemName: "magnifyingglass").font(.system(size: 10))
+                                Image(systemName: "magnifyingglass").font(Theme.Typo.micro)
                             }
                             .buttonStyle(.plain).foregroundStyle(.secondary).help(L("Mostrar no Finder"))
                         }
@@ -486,7 +486,7 @@ private struct ModeButton: View {
                 .frame(width: 40, height: 40)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.system(size: 13, weight: .semibold))
-                    Text(detail).font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Text(detail).font(Theme.Typo.small).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(.tertiary)

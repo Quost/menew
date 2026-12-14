@@ -155,7 +155,7 @@ struct SnippetsView: View {
                               onCancel: { editing = nil })
             } else {
                 HStack {
-                    Text(L("Cole com ⌘⇧V → Snippets")).font(.system(size: 11)).foregroundStyle(.secondary)
+                    Text(L("Cole com ⌘⇧V → Snippets")).font(Theme.Typo.small).foregroundStyle(.secondary)
                     Spacer()
                     PillButton(title: L("Novo snippet"), icon: "plus", primary: true) {
                         isNew = true
@@ -165,7 +165,7 @@ struct SnippetsView: View {
                 if store.snippets.isEmpty {
                     VStack(spacing: 8) {
                         Image(systemName: "text.badge.star").font(.system(size: 28, weight: .light)).foregroundStyle(.tertiary)
-                        Text(L("Nenhum snippet ainda")).font(.system(size: 13)).foregroundStyle(.secondary)
+                        Text(L("Nenhum snippet ainda")).font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
@@ -181,7 +181,7 @@ struct SnippetsView: View {
                                     VStack(alignment: .leading, spacing: 1) {
                                         Text(s.title).font(.system(size: 12.5, weight: .medium)).lineLimit(1)
                                         Text(s.text.split(whereSeparator: \.isNewline).joined(separator: " "))
-                                            .font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                                            .font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
                                     }
                                     Spacer()
                                     if let a = s.abbreviation { Keycap(text: a) }
@@ -211,7 +211,7 @@ private struct SnippetEditor: View {
             Text(isNew ? L("Novo snippet") : L("Editar snippet")).font(.system(size: 13, weight: .semibold))
             TextField(L("Título"), text: $snippet.title)
                 .textFieldStyle(.plain)
-                .font(.system(size: 13))
+                .font(Theme.Typo.bodyLarge)
                 .glassField()
             TextField(L("Abreviação (ex.: ;email)"), text: Binding(
                 get: { snippet.abbreviation ?? "" },
@@ -220,7 +220,7 @@ private struct SnippetEditor: View {
                 .font(.system(size: 13, design: .monospaced))
                 .glassField()
             TextEditor(text: $snippet.text)
-                .font(.system(size: 13))
+                .font(Theme.Typo.bodyLarge)
                 .scrollContentBackground(.hidden)
                 .padding(8)
                 .glass(cornerRadius: 14)

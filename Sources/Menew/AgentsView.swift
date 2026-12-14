@@ -81,7 +81,7 @@ struct AgentsView: View {
                 } else if s.state == .waiting {
                     Text(s.waitingText).font(.system(size: 11.5)).foregroundStyle(.secondary).lineLimit(1)
                 } else if let c = s.cwd {
-                    Text(c.replacingOccurrences(of: NSHomeDirectory(), with: "~")).font(.system(size: 11)).foregroundStyle(.tertiary).lineLimit(1).truncationMode(.middle)
+                    Text(c.replacingOccurrences(of: NSHomeDirectory(), with: "~")).font(Theme.Typo.small).foregroundStyle(.tertiary).lineLimit(1).truncationMode(.middle)
                 }
             }
             Spacer(minLength: 8)
@@ -112,7 +112,7 @@ struct AgentsView: View {
                         if let p = usage.plans[a] { pill(p, a.color) }
                         Spacer()
                         if a == .codex, let asOf = usage.limits[a]?.first?.asOf, Date().timeIntervalSince(asOf) > 600 {
-                            Text(L("lido %@", asOf.formatted(.relative(presentation: .named).locale(L10n.locale)))).font(.system(size: 11)).foregroundStyle(.tertiary)
+                            Text(L("lido %@", asOf.formatted(.relative(presentation: .named).locale(L10n.locale)))).font(Theme.Typo.small).foregroundStyle(.tertiary)
                         }
                     }
                     ForEach(usage.current(a)) { w in windowBar(w, agent: a, color: a.color) }
@@ -124,7 +124,7 @@ struct AgentsView: View {
             }
             }
             if ClaudePlanLimits.isOn, let e = usage.claudeLimitError {
-                Label(claudeError(e), systemImage: "exclamationmark.triangle.fill").font(.system(size: 12)).foregroundStyle(.orange)
+                Label(claudeError(e), systemImage: "exclamationmark.triangle.fill").font(Theme.Typo.body).foregroundStyle(.orange)
             }
         }
     }
@@ -164,7 +164,7 @@ struct AgentsView: View {
                         .help(p.recent ? L("Pelo ritmo da última hora") : L("Pelo ritmo médio desde o começo da janela"))
                 }
             }
-            .font(.system(size: 11)).foregroundStyle(.secondary)
+            .font(Theme.Typo.small).foregroundStyle(.secondary)
         }
     }
 
@@ -257,7 +257,7 @@ struct AgentsView: View {
             }
             .environment(\.locale, L10n.locale)
             .frame(height: 150)
-            Text(w.bucket.title).font(.system(size: 11)).foregroundStyle(.tertiary)
+            Text(w.bucket.title).font(Theme.Typo.small).foregroundStyle(.tertiary)
         }
     }
 
@@ -268,7 +268,7 @@ struct AgentsView: View {
             ForEach(rows, id: \.name) { r in
                 HStack(spacing: 8) {
                     Circle().fill(r.agent.color).frame(width: 7, height: 7)
-                    Text(r.name).font(.system(size: 12)).lineLimit(1)
+                    Text(r.name).font(Theme.Typo.body).lineLimit(1)
                     Spacer(minLength: 4)
                     Text(Self.tokens(r.tokens)).font(.system(size: 11.5)).monospacedDigit().foregroundStyle(.secondary)
                     if r.cost > 0 { Text(Self.money(r.cost)).font(.system(size: 11.5)).monospacedDigit().foregroundStyle(.tertiary).frame(width: 54, alignment: .trailing) }
@@ -293,7 +293,7 @@ struct AgentsView: View {
                     Text(m.name).font(.system(size: 12.5, weight: .medium))
                     Text(m.app).font(.system(size: 11.5)).foregroundStyle(.secondary)
                     Spacer()
-                    if let b = m.bytes { Text(Fmt.memShort(UInt64(b))).font(.system(size: 12)).monospacedDigit().foregroundStyle(.secondary) }
+                    if let b = m.bytes { Text(Fmt.memShort(UInt64(b))).font(Theme.Typo.body).monospacedDigit().foregroundStyle(.secondary) }
                 }
             }
         }
@@ -305,7 +305,7 @@ struct AgentsView: View {
         section(L("Configurar"), trailing: nil) {
             let _ = tick
             Text(L("Avisos no notch e notificações quando um agente termina ou precisa de você. Cada ferramenta roda o Menew a cada evento; nada sai do Mac."))
-                .font(.system(size: 12)).foregroundStyle(.secondary)
+                .font(Theme.Typo.body).foregroundStyle(.secondary)
             // Só as que estão neste Mac
             ForEach(AgentKind.allCases.filter(\.isInstalled)) { a in
                 HStack(spacing: 10) {
@@ -314,7 +314,7 @@ struct AgentsView: View {
                         Text(a.name).font(.system(size: 12.5, weight: .medium))
                         Text(a.hasHooks ? AgentHooks.configURL(a).path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
                                         : L("Sem hooks: o Menew vê o processo e o uso"))
-                            .font(.system(size: 11)).foregroundStyle(.tertiary)
+                            .font(Theme.Typo.small).foregroundStyle(.tertiary)
                     }
                     Spacer()
                     if !a.hasHooks {
@@ -333,7 +333,7 @@ struct AgentsView: View {
                     }
                 }
             }
-            if let error { Text(error).font(.system(size: 12)).foregroundStyle(.red) }
+            if let error { Text(error).font(Theme.Typo.body).foregroundStyle(.red) }
             Divider().padding(.vertical, 2)
             Toggle(L("Notificação quando um agente termina (depois de 20 s) ou espera você"), isOn: defaultsBinding(AgentHub.notifyKey, true))
             Toggle(L("Avisar com 75% e 90% de um limite"), isOn: defaultsBinding(AgentUsageStore.alertsKey, true))
@@ -356,7 +356,7 @@ struct AgentsView: View {
         )) {
             let _ = tick
             Text(L("Deixe seus agentes perguntarem ao Menew: o que você guardou, as atas das reuniões, como está o Mac. Roda no Mac, sem rede."))
-                .font(.system(size: 12)).foregroundStyle(.secondary)
+                .font(Theme.Typo.body).foregroundStyle(.secondary)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 10)], alignment: .leading, spacing: 8) {
                 ForEach(MCPClient.allCases.filter(\.isAvailable)) { c in
                     HStack {
@@ -370,7 +370,7 @@ struct AgentsView: View {
                     .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.05)))
                 }
             }
-            if let e = mcpStatus.error { Text(e).font(.system(size: 12)).foregroundStyle(.red) }
+            if let e = mcpStatus.error { Text(e).font(Theme.Typo.body).foregroundStyle(.red) }
             network
             Text(L("O que os agentes podem usar")).font(.system(size: 11.5, weight: .semibold)).foregroundStyle(.secondary).padding(.top, 4)
             ForEach(MCPSource.allCases) { s in
@@ -379,7 +379,7 @@ struct AgentsView: View {
                         Image(systemName: s.icon).frame(width: 16).foregroundStyle(.secondary)
                         VStack(alignment: .leading, spacing: 0) {
                             Text(s.title).font(.system(size: 12.5))
-                            Text(s.detail).font(.system(size: 11)).foregroundStyle(.secondary)
+                            Text(s.detail).font(Theme.Typo.small).foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -394,12 +394,12 @@ struct AgentsView: View {
         Toggle(isOn: Binding(get: { on }, set: { setNetwork($0) })) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(L("Acesso para agentes no Docker")).font(.system(size: 12.5))
-                Text(L("Só neste Mac, com uma chave. O Menew precisa estar aberto.")).font(.system(size: 11)).foregroundStyle(.secondary)
+                Text(L("Só neste Mac, com uma chave. O Menew precisa estar aberto.")).font(Theme.Typo.small).foregroundStyle(.secondary)
             }
         }
         .toggleStyle(.checkbox).padding(.top, 4)
         if on {
-            if let e = MCPHTTP.shared.error { Text(e).font(.system(size: 12)).foregroundStyle(.red) }
+            if let e = MCPHTTP.shared.error { Text(e).font(Theme.Typo.body).foregroundStyle(.red) }
             let docker = MCPDockerClient.all()
             if !docker.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 10)], alignment: .leading, spacing: 8) {

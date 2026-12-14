@@ -154,11 +154,11 @@ struct AlertRulesSection: View {
                     .labelsHidden().fixedSize()
                     TextField("", value: $threshold, format: .number).textFieldStyle(.roundedBorder).frame(width: 56)
                         .accessibilityLabel(L("Limite"))
-                    Text(metric.unit).font(.system(size: 12)).foregroundStyle(.secondary)
+                    Text(metric.unit).font(Theme.Typo.body).foregroundStyle(.secondary)
                 }
                 HStack(spacing: 8) {
                     Stepper(minutes == 0 ? L("na hora") : L("por %d min", minutes), value: $minutes, in: 0...120, step: minutes < 5 ? 1 : 5)
-                        .font(.system(size: 12))
+                        .font(Theme.Typo.body)
                     Spacer()
                     PillButton(title: L("Adicionar regra"), icon: "plus", primary: true) {
                         store.rules.append(AlertRule(metric: metric, above: above, threshold: threshold, minutes: minutes))

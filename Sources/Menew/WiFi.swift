@@ -79,7 +79,7 @@ struct WiFiDetails: View {
                 Text("Wi-Fi").font(.system(size: 12, weight: .semibold))
                 Text(w.quality.label).font(.system(size: 11.5, weight: .medium)).foregroundStyle(w.quality.color)
                 Spacer()
-                Text("\(w.standard) · \(w.band)").font(.system(size: 11)).foregroundStyle(.secondary)
+                Text("\(w.standard) · \(w.band)").font(Theme.Typo.small).foregroundStyle(.secondary)
             }
             HStack(spacing: 0) {
                 stat(L("Sinal"), "\(w.rssi) dBm")

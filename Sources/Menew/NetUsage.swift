@@ -108,7 +108,7 @@ struct NetAppsSection: View {
             if usage.expanded {
                 if usage.apps.isEmpty {
                     if !usage.loading {
-                        Text(L("Nenhum app usando a rede agora.")).font(.system(size: 11)).foregroundStyle(.secondary)
+                        Text(L("Nenhum app usando a rede agora.")).font(Theme.Typo.small).foregroundStyle(.secondary)
                     }
                 } else {
                     ForEach(usage.apps) { app in

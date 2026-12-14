@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 import ApplicationServices
 
 enum Tab: String, CaseIterable {
-    case now = "Agora", system = "Sistema", clipboard = "Clipboard", actions = "Ações", notes = "Notas", settings = "Ajustes"
+    case now = "Agora", system = "Sistema", clipboard = "Clipboard", actions = "Ações", notes = "Notas"
     case cleaner = "Liberar espaço"
     /// Abas na barra, sem os módulos desligados
     static var visible: [Tab] { [.now] + Module.allCases.filter(\.isOn).map(\.tab) }
@@ -14,7 +14,6 @@ enum Tab: String, CaseIterable {
         case .clipboard: "doc.on.clipboard"
         case .actions: "bolt.fill"
         case .notes: "note.text"
-        case .settings: "gearshape"
         case .cleaner: "sparkles"
         }
     }
@@ -77,7 +76,6 @@ struct MainView: View {
                 case .actions: ActionsView(tb: toolbox, clipboard: clipboard) { nav.tab = .cleaner }
                 case .cleaner: CleanerView(cleaner: cleaner, monitor: monitor)
                 case .notes: NotesView(store: notes, nav: nav)
-                case .settings: SettingsView(clipboard: clipboard, monitor: monitor, updater: updater)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -119,7 +117,7 @@ struct MainView: View {
     }
 
     /// Telas abertas por botão (com "voltar"), fora da barra de abas
-    private var isSubpage: Bool { nav.tab == .settings || nav.tab == .cleaner || nav.tab == .system }
+    private var isSubpage: Bool { nav.tab == .cleaner || nav.tab == .system }
 
     private var header: some View {
         HStack(spacing: 10) {
@@ -137,7 +135,7 @@ struct MainView: View {
                     Text("Menew").font(.system(size: 14, weight: .bold, design: .rounded))
                     TimelineView(.periodic(from: .now, by: 30)) { ctx in
                         Text(ctx.date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(L10n.locale)).prefix(1).uppercased() + ctx.date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(L10n.locale)).dropFirst())
-                            .font(.system(size: 11)).foregroundStyle(.secondary)
+                            .font(Theme.Typo.small).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -366,7 +364,7 @@ struct SystemView: View {
                         .frame(width: 28, height: 28).background(Circle().fill(color.opacity(0.15)))
                     VStack(alignment: .leading, spacing: 1) {
                         Text(title).font(.system(size: 12.5, weight: .semibold))
-                        Text(summary).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                        Text(summary).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
                     }
                     Spacer(minLength: 6)
                     Text(value).font(.system(size: 13, weight: .semibold)).monospacedDigit()
@@ -407,7 +405,7 @@ struct SystemView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(Fmt.pct(m.cpu)).font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit()
                         .contentTransition(.numericText())
-                    Text(L("em uso")).font(.system(size: 11)).foregroundStyle(.secondary)
+                    Text(L("em uso")).font(Theme.Typo.small).foregroundStyle(.secondary)
                 }
                 .frame(width: 72, alignment: .leading)
                 Sparkline(values: m.cpuHistory, color: Theme.load(m.cpu, base: Theme.cpu))
@@ -506,7 +504,7 @@ struct SystemView: View {
             CardHeader(title: L("Dispositivos"), icon: "dot.radiowaves.left.and.right", color: .blue)
             ForEach(net.devices) { d in
                 HStack(spacing: 10) {
-                    Image(systemName: d.icon).font(.system(size: 15)).frame(width: 30, height: 30)
+                    Image(systemName: d.icon).font(Theme.Typo.title).frame(width: 30, height: 30)
                         .background(Circle().fill(Color.primary.opacity(0.06)))
                     Text(d.name).font(.system(size: 12.5, weight: .medium)).lineLimit(1)
                     Spacer()
@@ -525,7 +523,7 @@ struct SystemView: View {
                 Button(L("Monitor de Atividade")) {
                     NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Applications/Utilities/Activity Monitor.app"))
                 }
-                .buttonStyle(.plain).font(.system(size: 11)).foregroundStyle(Theme.indigo)
+                .buttonStyle(.plain).font(Theme.Typo.small).foregroundStyle(Theme.indigo)
             }
             if m.topProcesses.isEmpty {
                 Text(L("Carregando…")).font(.system(size: 11.5)).foregroundStyle(.secondary)
@@ -590,7 +588,7 @@ struct RingStat: View {
             .frame(width: 58, height: 58)
             VStack(spacing: 1) {
                 Text(title).font(.system(size: 11.5, weight: .semibold))
-                Text(detail).font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
+                Text(detail).font(Theme.Typo.micro).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
             }
         }
         .frame(maxWidth: .infinity)
@@ -609,7 +607,7 @@ struct NetStat: View {
             HStack(spacing: 4) {
                 Image(systemName: icon).font(.system(size: 9, weight: .heavy))
                     .foregroundStyle(.white).frame(width: 15, height: 15).background(Circle().fill(color))
-                Text(title).font(.system(size: 11)).foregroundStyle(.secondary)
+                Text(title).font(Theme.Typo.small).foregroundStyle(.secondary)
             }
             Text(Fmt.rate(value)).font(.system(size: 15, weight: .semibold, design: .rounded)).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.8)
@@ -635,12 +633,12 @@ struct CopyPill: View {
         } label: {
             HStack(spacing: 6) {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(label).font(.system(size: 10)).foregroundStyle(.secondary)
+                    Text(label).font(Theme.Typo.micro).foregroundStyle(.secondary)
                     Text(value).font(.system(size: 12, weight: .medium, design: .monospaced)).lineLimit(1)
                 }
                 Spacer(minLength: 2)
                 Image(systemName: copied ? "checkmark" : "doc.on.doc")
-                    .font(.system(size: 10)).foregroundStyle(copied ? .green : .secondary)
+                    .font(Theme.Typo.micro).foregroundStyle(copied ? .green : .secondary)
             }
             .padding(.horizontal, 10).padding(.vertical, 7)
             .frame(maxWidth: .infinity)
@@ -656,7 +654,7 @@ struct SpeedValue: View {
     let title: String, value: String, unit: String, color: Color
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(title).font(.system(size: 10)).foregroundStyle(.secondary)
+            Text(title).font(Theme.Typo.micro).foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(value).font(.system(size: 18, weight: .bold, design: .rounded)).foregroundStyle(color)
                 Text(unit).font(.system(size: 10, weight: .medium)).foregroundStyle(.secondary)
@@ -1055,7 +1053,7 @@ struct IgnoredAppsRow: View {
                             }
                             Text(Self.name(for: id)).font(.system(size: 11.5)).lineLimit(1)
                             Button { remove(id) } label: {
-                                Image(systemName: "xmark.circle.fill").font(.system(size: 11)).foregroundStyle(.tertiary)
+                                Image(systemName: "xmark.circle.fill").font(Theme.Typo.small).foregroundStyle(.tertiary)
                             }
                             .buttonStyle(.plain).help(L("Remover"))
                         }
