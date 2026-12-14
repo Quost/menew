@@ -1,3 +1,4 @@
+import Foundation
 import os
 
 /// Logs locais (Console.app, `log show --predicate 'subsystem == "com.matheusquost.menew"'`).
