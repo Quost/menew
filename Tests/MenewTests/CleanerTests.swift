@@ -10,9 +10,12 @@ final class CleanerTests: XCTestCase {
     override func setUpWithError() throws {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("menew-cleaner-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        // /var é um link para /private/var: o enumerador devolve o caminho resolvido e a pasta
-        // "Library" só é pulada se os dois caminhos forem iguais (numa pasta pessoal real não há link)
-        home = dir.resolvingSymlinksInPath()
+        // /var é um link para /private/var: o enumerador devolve o caminho real e a pasta "Library" só é
+        // pulada se os dois caminhos forem iguais (numa pasta pessoal real não há link).
+        // `resolvingSymlinksInPath` tira o /private, então usa `realpath`.
+        var buffer = [CChar](repeating: 0, count: Int(PATH_MAX))
+        let real = realpath(dir.path, &buffer) != nil ? String(cString: buffer) : dir.path
+        home = URL(fileURLWithPath: real, isDirectory: true)
     }
 
     override func tearDownWithError() throws {
@@ -75,7 +78,7 @@ final class CleanerTests: XCTestCase {
         _ = try write("Applications/y.bin", byte: 5)
         _ = try write(".hidden/z.bin", byte: 5)
         let r = Cleaner.walkHome(home)
-        XCTAssertTrue(r.duplicates.items.isEmpty)
+        XCTAssertTrue(r.duplicates.items.isEmpty, "unexpected: \(r.duplicates.items.map(\.0.path)) in \(home.path)")
     }
 
     func testSmallFilesAreNeverDuplicates() throws {
