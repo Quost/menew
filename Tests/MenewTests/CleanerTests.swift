@@ -8,8 +8,11 @@ final class CleanerTests: XCTestCase {
     private var home: URL!
 
     override func setUpWithError() throws {
-        home = FileManager.default.temporaryDirectory.appendingPathComponent("menew-cleaner-\(UUID().uuidString)")
-        try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("menew-cleaner-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        // /var é um link para /private/var: o enumerador devolve o caminho resolvido e a pasta
+        // "Library" só é pulada se os dois caminhos forem iguais (numa pasta pessoal real não há link)
+        home = dir.resolvingSymlinksInPath()
     }
 
     override func tearDownWithError() throws {
