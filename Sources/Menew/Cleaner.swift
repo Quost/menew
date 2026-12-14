@@ -326,9 +326,9 @@ struct CleanerView: View {
                         ForEach(cleaner.memoryHogs, id: \.app.processIdentifier) { hog in
                             HStack(spacing: 8) {
                                 if let icon = hog.app.icon { Image(nsImage: icon).resizable().frame(width: 18, height: 18) }
-                                Text(hog.app.localizedName ?? "?").font(.system(size: 12)).lineLimit(1)
+                                Text(hog.app.localizedName ?? "?").font(Theme.Typo.body).lineLimit(1)
                                 Spacer()
-                                Text(Fmt.mem(UInt64(hog.mb) * 1_048_576)).font(.system(size: 11)).foregroundStyle(.secondary).monospacedDigit()
+                                Text(Fmt.mem(UInt64(hog.mb) * 1_048_576)).font(Theme.Typo.small).foregroundStyle(.secondary).monospacedDigit()
                                 Button(L("Encerrar")) {
                                     hog.app.terminate()
                                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { cleaner.refreshMemory() }
@@ -351,7 +351,7 @@ struct CleanerView: View {
     private func progress(_ text: String) -> some View {
         VStack(spacing: 12) {
             ProgressView()
-            Text(text).font(.system(size: 13)).foregroundStyle(.secondary)
+            Text(text).font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -361,7 +361,7 @@ struct CleanerView: View {
             if cleaner.categories.isEmpty {
                 VStack(spacing: 10) {
                     Image(systemName: "checkmark.seal.fill").font(.system(size: 34)).foregroundStyle(.green)
-                    Text(L("Nada para limpar. Tudo em ordem!")).font(.system(size: 13)).foregroundStyle(.secondary)
+                    Text(L("Nada para limpar. Tudo em ordem!")).font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
                     PillButton(title: L("Voltar")) { cleaner.reset() }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -435,13 +435,13 @@ struct CleanerView: View {
                                 if c.review {
                                     Text(item.note.map { L("Cópia de %@", $0) } ?? item.url.deletingLastPathComponent().path
                                         .replacingOccurrences(of: NSHomeDirectory(), with: "~"))
-                                        .font(.system(size: 10)).foregroundStyle(.tertiary).lineLimit(1).truncationMode(.middle)
+                                        .font(Theme.Typo.micro).foregroundStyle(.tertiary).lineLimit(1).truncationMode(.middle)
                                 }
                             }
                             Spacer()
-                            Text(Fmt.bytes(item.size)).font(.system(size: 11)).foregroundStyle(.secondary).monospacedDigit()
+                            Text(Fmt.bytes(item.size)).font(Theme.Typo.small).foregroundStyle(.secondary).monospacedDigit()
                             Button { NSWorkspace.shared.activateFileViewerSelecting([item.url]) } label: {
-                                Image(systemName: "magnifyingglass").font(.system(size: 10))
+                                Image(systemName: "magnifyingglass").font(Theme.Typo.micro)
                             }
                             .buttonStyle(.plain).foregroundStyle(.secondary).help(L("Mostrar no Finder"))
                         }
@@ -486,7 +486,7 @@ private struct ModeButton: View {
                 .frame(width: 40, height: 40)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.system(size: 13, weight: .semibold))
-                    Text(detail).font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Text(detail).font(Theme.Typo.small).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(.tertiary)

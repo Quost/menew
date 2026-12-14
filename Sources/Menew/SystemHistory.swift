@@ -281,11 +281,11 @@ struct SystemHistoryCard: View {
                     .font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary).padding(.top, 2)
                 if top.isEmpty {
                     Text(kind == .energy ? L("Aparece depois de um tempo usando o Mac na bateria.") : L("Aparece depois de alguns minutos de uso."))
-                        .font(.system(size: 11)).foregroundStyle(.tertiary)
+                        .font(Theme.Typo.small).foregroundStyle(.tertiary)
                 }
                 ForEach(top, id: \.app) { e in
                     HStack(spacing: 8) {
-                        Text(e.app).font(.system(size: 12)).lineLimit(1)
+                        Text(e.app).font(Theme.Typo.body).lineLimit(1)
                         Spacer(minLength: 4)
                         GeometryReader { g in
                             Capsule().fill(color.opacity(0.7)).frame(width: max(4, g.size.width * e.fraction))
@@ -343,7 +343,7 @@ struct HistoryMini: View {
                 }
             }
             if points.count < 3 {
-                Text(L("Aparece depois de alguns minutos de uso.")).font(.system(size: 11)).foregroundStyle(.tertiary)
+                Text(L("Aparece depois de alguns minutos de uso.")).font(Theme.Typo.small).foregroundStyle(.tertiary)
             } else {
                 Chart(points, id: \.0) { p in
                     AreaMark(x: .value("t", p.0), y: .value("v", p.1))
@@ -361,7 +361,7 @@ struct HistoryMini: View {
                     .font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary).padding(.top, 2)
                 ForEach(Array(top), id: \.app) { e in
                     HStack(spacing: 8) {
-                        Text(e.app).font(.system(size: 12)).lineLimit(1)
+                        Text(e.app).font(Theme.Typo.body).lineLimit(1)
                         Spacer(minLength: 4)
                         Text(e.label).font(.system(size: 11, weight: .medium)).monospacedDigit().foregroundStyle(.secondary)
                     }

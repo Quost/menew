@@ -136,7 +136,7 @@ struct ActionsView: View {
                             .frame(width: 28, height: 28).background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(g.color.gradient))
                         VStack(alignment: .leading, spacing: 1) {
                             Text(g.title).font(.system(size: 13, weight: .semibold))
-                            Text(g.detail).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                            Text(g.detail).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
                         }
                         Spacer(minLength: 4)
                         Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold)).foregroundStyle(.tertiary)
@@ -151,7 +151,7 @@ struct ActionsView: View {
         .glass()
 
         Text(L("Tudo aqui também abre pela paleta: digite o nome e ↩."))
-            .font(.system(size: 11)).foregroundStyle(.tertiary).padding(.leading, 4)
+            .font(Theme.Typo.small).foregroundStyle(.tertiary).padding(.leading, 4)
     }
 
     @ViewBuilder private func groupPage(_ g: ActionGroup) -> some View {
@@ -564,7 +564,7 @@ struct ActionsView: View {
                     HStack(spacing: 8) {
                         Text(title).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(.primary)
                         if !open, let s = summary(title) {
-                            Text(s).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                            Text(s).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
                         }
                         Spacer(minLength: 4)
                         Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold)).foregroundStyle(.tertiary)
@@ -634,14 +634,14 @@ struct BrightnessRow: View {
                 }
                 if screen.kind == .unsupported {
                     Text(L("Este monitor não aceita ajuste de brilho pelo Mac (DDC/CI)."))
-                        .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        .font(Theme.Typo.small).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 } else {
                     HStack(spacing: 6) {
-                        Image(systemName: "sun.min").font(.system(size: 10)).foregroundStyle(.secondary)
+                        Image(systemName: "sun.min").font(Theme.Typo.micro).foregroundStyle(.secondary)
                         Slider(value: Binding(get: { value ?? screen.brightness },
                                               set: { value = $0; onChange($0) }), in: 0...1)
                             .controlSize(.small).tint(.yellow)
-                        Image(systemName: "sun.max.fill").font(.system(size: 11)).foregroundStyle(.secondary)
+                        Image(systemName: "sun.max.fill").font(Theme.Typo.small).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -671,7 +671,7 @@ struct ControlRow<Extra: View>: View {
                 .contentTransition(.symbolEffect(.replace))
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.system(size: 12.5, weight: .semibold))
-                Text(state).font(.system(size: 11)).foregroundStyle(isOn ? AnyShapeStyle(color) : AnyShapeStyle(.secondary))
+                Text(state).font(Theme.Typo.small).foregroundStyle(isOn ? AnyShapeStyle(color) : AnyShapeStyle(.secondary))
                     .contentTransition(.opacity)
             }
             Spacer(minLength: 6)
@@ -719,7 +719,7 @@ struct ActionTile: View {
                 VStack(spacing: 2) {
                     Text(title).font(.system(size: 11.5, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
                     if let subtitle {
-                        Text(subtitle).font(.system(size: 10)).foregroundStyle(on ? AnyShapeStyle(color) : AnyShapeStyle(.secondary))
+                        Text(subtitle).font(Theme.Typo.micro).foregroundStyle(on ? AnyShapeStyle(color) : AnyShapeStyle(.secondary))
                             .lineLimit(1).minimumScaleFactor(0.85)
                     }
                 }

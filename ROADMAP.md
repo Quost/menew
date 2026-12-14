@@ -6,6 +6,17 @@ Estimated effort: **S** small, **M** medium, **L** large. In italics, the apps f
 
 Criteria to get in: native, runs on the Mac, no account, no telemetry and no new network calls (see [CLAUDE.md](CLAUDE.md)). Anything that needs the network is under [Needs a decision](#needs-a-decision).
 
+## Quality cycle (before anything below)
+
+Decided in December 2026: for one cycle no new features enter this roadmap. Time goes to making what exists solid, with the same bar for every screen: keyboard only, VoiceOver labels, empty, error and loading states, light and dark, 5 languages, a test and a screenshot.
+
+1. **Design system**: typography, spacing and radius tokens in `Theme.swift` (`Theme.Typo`, `Theme.Space`, `Theme.Radius`) and moving the hard-coded values to them.
+2. **One home for each thing**: the popover for a quick look, the Menew window for the features, the palette to run actions, the notch for background state. Remove dead and duplicated screens, put each module's settings inside its page, add a permissions center.
+3. **Reliability**: local logs (`Log.swift`), a diagnostics file the user can attach to a bug report (still no telemetry), visible errors instead of silent `try?`, the big JSON files moved to SQLite with versioned migrations.
+4. **Code health**: Swift 6 concurrency, fewer singletons, smaller files, tests for the cleaner, backup, migrations and notes, SwiftLint, String Catalogs for the translations.
+
+The five pillars: Command palette, Clipboard, Memory and Recordings, AI agents, Notch and Now. Everything else is an optional module.
+
 ## First cycle (priority)
 
 A lot of value for little effort, reusing what already exists:

@@ -151,7 +151,7 @@ struct AppControlSection: View {
                 .background(Circle().fill(color.opacity(0.15)))
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.system(size: 12.5, weight: .semibold))
-                Text(detail).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                Text(detail).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 4)
             Menu(content: menu) {

@@ -9,12 +9,21 @@ final class HotKey {
 
     private var ref: EventHotKeyRef?
 
+    /// Ids dos atalhos que o macOS recusou (normalmente porque outro app já usa a combinação).
+    /// Os Ajustes podem ler isto para avisar o usuário.
+    nonisolated(unsafe) private(set) static var failedIDs: Set<UInt32> = []
+
     init(keyCode: UInt32, modifiers: UInt32, id: UInt32, handler: @escaping () -> Void) {
         Self.installHandlerOnce()
         Self.handlers[id] = handler
         let hkID = EventHotKeyID(signature: OSType(0x4D4D4E55), id: id) // 'MMNU'
         let status = RegisterEventHotKey(keyCode, modifiers, hkID, GetApplicationEventTarget(), 0, &ref)
-        if status != noErr { NSLog("Menew: atalho %u não registrado (%d)", id, status) }
+        if status == noErr {
+            Self.failedIDs.remove(id)
+        } else {
+            Self.failedIDs.insert(id)
+            Log.hotkey.error("shortcut \(id) was not registered (OSStatus \(status))")
+        }
     }
 
     deinit {

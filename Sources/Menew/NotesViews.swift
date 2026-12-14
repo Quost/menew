@@ -73,7 +73,7 @@ struct NotesView: View {
                             .accessibilityLabel(L("Limpar busca"))
                     }
                 }
-                .font(.system(size: 13))
+                .font(Theme.Typo.bodyLarge)
                 .glassField()
                 IconButton(icon: "person.badge.key.fill", help: L("Compartilhar senhas")) { showingShareCenter = true }
                 IconButton(icon: "key.fill", help: L("Nova nota de senhas")) { openID = store.createPasswords() }
@@ -102,10 +102,10 @@ struct NotesView: View {
                 VStack(spacing: 10) {
                     Image(systemName: "note.text").font(.system(size: 30, weight: .light)).foregroundStyle(.tertiary)
                     Text(store.notes.isEmpty ? L("Nenhuma nota ainda") : L("Nada encontrado"))
-                        .font(.system(size: 13)).foregroundStyle(.secondary)
+                        .font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
                     if store.notes.isEmpty {
                         Text(L("Use #tags no texto para organizar e **negrito**, listas e - [ ] tarefas em Markdown."))
-                            .font(.system(size: 11)).foregroundStyle(.tertiary).multilineTextAlignment(.center)
+                            .font(Theme.Typo.small).foregroundStyle(.tertiary).multilineTextAlignment(.center)
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -230,7 +230,7 @@ private struct NoteEditor: View {
             HStack(spacing: 8) {
                 IconButton(icon: "chevron.left", help: L("Voltar"), action: onClose)
                 if note?.secure == true {
-                    Image(systemName: "lock.fill").font(.system(size: 11)).foregroundStyle(.orange)
+                    Image(systemName: "lock.fill").font(Theme.Typo.small).foregroundStyle(.orange)
                 }
                 Text(note?.title ?? "").font(.system(size: 13, weight: .semibold)).lineLimit(1)
                 Spacer()
@@ -290,12 +290,12 @@ private struct NoteEditor: View {
                     ZStack(alignment: .topLeading) {
                         if store.text(of: id).isEmpty {
                             Text(L("Título na primeira linha…\nUse #tags, **negrito**, listas e - [ ] tarefas."))
-                                .font(.system(size: 13)).foregroundStyle(.tertiary)
+                                .font(Theme.Typo.bodyLarge).foregroundStyle(.tertiary)
                                 .padding(.horizontal, 5).padding(.vertical, 1)
                                 .allowsHitTesting(false)
                         }
                         TextEditor(text: text)
-                            .font(.system(size: 13))
+                            .font(Theme.Typo.bodyLarge)
                             .lineSpacing(3)
                             .scrollContentBackground(.hidden)
                             .focused($focused)
@@ -311,7 +311,7 @@ private struct NoteEditor: View {
                     .foregroundStyle(.secondary)
                 Spacer()
             }
-            .font(.system(size: 11))
+            .font(Theme.Typo.small)
         }
         .onAppear { if note?.isPasswords != true, !reading || store.text(of: id).isEmpty { reading = false; focused = true } }
         .confirmationDialog(L("Apagar esta nota?"), isPresented: $confirmDelete) {

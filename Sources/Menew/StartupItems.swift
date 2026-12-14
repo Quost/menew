@@ -97,7 +97,7 @@ struct StartupItemsView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(L("Itens de login e em segundo plano")).font(.system(size: 17, weight: .bold))
             Text(L("Agentes e serviços que os apps instalaram para abrir com o Mac ou rodar escondidos. Para desligar um, use os Ajustes do Sistema."))
-                .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                .font(Theme.Typo.body).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     if loading { ProgressView().controlSize(.small) }
@@ -117,7 +117,7 @@ struct StartupItemsView: View {
                         }
                     }
                     if !loading && items.isEmpty {
-                        Text(L("Nenhum agente instalado. 🎉")).font(.system(size: 12)).foregroundStyle(.secondary)
+                        Text(L("Nenhum agente instalado. 🎉")).font(Theme.Typo.body).foregroundStyle(.secondary)
                     }
                 }
             }

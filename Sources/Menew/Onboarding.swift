@@ -186,7 +186,7 @@ struct WelcomeView: View {
             VStack(spacing: 6) {
                 Text(L("Bem-vindo ao Menew")).font(.system(size: 24, weight: .bold, design: .rounded))
                 Text(L("Ele mora na barra de menus, ao lado do relógio. Clique no ícone para abrir."))
-                    .font(.system(size: 13)).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    .font(Theme.Typo.bodyLarge).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
             VStack(spacing: 0) {
@@ -210,7 +210,7 @@ struct WelcomeView: View {
                 .frame(width: 28, height: 28).background(Circle().fill(color.gradient))
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.system(size: 12.5, weight: .semibold))
-                Text(detail).font(.system(size: 11)).foregroundStyle(.secondary)
+                Text(detail).font(Theme.Typo.small).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
         }
@@ -253,7 +253,7 @@ struct WelcomeView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(L("Acessibilidade")).font(.system(size: 13, weight: .semibold))
                     Text(axTrusted ? L("Permitido") : L("Abre os Ajustes do Sistema. Ative o Menew na lista."))
-                        .font(.system(size: 11)).foregroundStyle(.secondary)
+                        .font(Theme.Typo.small).foregroundStyle(.secondary)
                 }
                 Spacer()
                 if !axTrusted {
@@ -264,7 +264,7 @@ struct WelcomeView: View {
             .glass()
             .animation(motion(.spring(duration: 0.3)), value: axTrusted)
             Text(L("Prefere depois? Tudo bem: o Menew pede de novo quando precisar."))
-                .font(.system(size: 11)).foregroundStyle(.tertiary).padding(.horizontal, 4)
+                .font(Theme.Typo.small).foregroundStyle(.tertiary).padding(.horizontal, 4)
         }
     }
 
@@ -278,7 +278,7 @@ struct WelcomeView: View {
             .shadow(color: .green.opacity(0.3), radius: 12, y: 4)
             VStack(spacing: 6) {
                 Text(L("Tudo pronto")).font(.system(size: 24, weight: .bold, design: .rounded))
-                Text(L("Dois atalhos para lembrar:")).font(.system(size: 13)).foregroundStyle(.secondary)
+                Text(L("Dois atalhos para lembrar:")).font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
             }
             VStack(spacing: 0) {
                 shortcutRow(Shortcut.load(HotKeyCenter.menuKey, default: .menuDefault).display, L("Abrir este menu"))
@@ -290,7 +290,7 @@ struct WelcomeView: View {
             .padding(.vertical, 3)
             .glass()
             Text(L("Clique com o botão direito no ícone para mais opções."))
-                .font(.system(size: 11)).foregroundStyle(.tertiary)
+                .font(Theme.Typo.small).foregroundStyle(.tertiary)
             // Tudo vem ligado; quem quer algo mais enxuto desliga o que não usa
             HStack(spacing: 4) {
                 Text(L("Tudo vem ligado. Quer algo mais enxuto?")).foregroundStyle(.secondary)
@@ -325,7 +325,7 @@ struct WelcomeView: View {
                 PillButton(title: L("Voltar")) { go(step - 1) }
             } else {
                 Button(L("Pular")) { onFinish(false) }.buttonStyle(.plain)
-                    .font(.system(size: 12)).foregroundStyle(.secondary)
+                    .font(Theme.Typo.body).foregroundStyle(.secondary)
             }
             Spacer()
             HStack(spacing: 6) {

@@ -150,8 +150,8 @@ struct HubView: View {
         VStack(alignment: .leading, spacing: 8) {
             // Uma busca só: acha seções e ajustes
             HStack(spacing: 6) {
-                Image(systemName: "magnifyingglass").font(.system(size: 12)).foregroundStyle(.secondary)
-                TextField(L("Buscar"), text: $state.query).textFieldStyle(.plain).font(.system(size: 13))
+                Image(systemName: "magnifyingglass").font(Theme.Typo.body).foregroundStyle(.secondary)
+                TextField(L("Buscar"), text: $state.query).textFieldStyle(.plain).font(Theme.Typo.bodyLarge)
                 if !state.query.isEmpty {
                     Button { state.query = "" } label: { Image(systemName: "xmark.circle.fill") }.buttonStyle(.plain).foregroundStyle(.tertiary)
                         .accessibilityLabel(L("Limpar busca"))
@@ -205,7 +205,7 @@ struct HubView: View {
             }
         }
         if sections.isEmpty && cats.isEmpty {
-            Text(L("Nada encontrado")).font(.system(size: 12)).foregroundStyle(.secondary).padding(.horizontal, 10).padding(.top, 6)
+            Text(L("Nada encontrado")).font(Theme.Typo.body).foregroundStyle(.secondary).padding(.horizontal, 10).padding(.top, 6)
         }
     }
 
@@ -219,7 +219,7 @@ struct HubView: View {
                         .frame(width: 22, height: 22)
                         .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(color.gradient))
                 }
-                Text(title).font(.system(size: 13)).lineLimit(1)
+                Text(title).font(Theme.Typo.bodyLarge).lineLimit(1)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 8).padding(.vertical, 5)
@@ -297,14 +297,14 @@ struct HubOverview: View {
             VStack(alignment: .leading, spacing: 14) {
                 let today = Date().formatted(.dateTime.weekday(.wide).day().month(.wide).locale(L10n.locale))
                 Text(today.prefix(1).uppercased() + today.dropFirst())
-                    .font(.system(size: 13)).foregroundStyle(.secondary)
+                    .font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
                 LazyVGrid(columns: cols, alignment: .leading, spacing: 14) {
                     card(L("Agenda de hoje"), action: nil) {
                         let rest = meetings.today.filter { $0.end > Date() }
                         if !meetings.isOn {
                             Text(L("Ligue o calendário em Ajustes › Calendário e relógios.")).font(.system(size: 12.5)).foregroundStyle(.secondary)
                         } else if rest.isEmpty {
-                            Text(L("Sem mais reuniões hoje")).font(.system(size: 13)).foregroundStyle(.secondary)
+                            Text(L("Sem mais reuniões hoje")).font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
                         } else {
                             ForEach(rest.prefix(4), id: \.id) { mt in
                                 HStack(spacing: 8) {
@@ -319,13 +319,13 @@ struct HubOverview: View {
                         Text(issues.isEmpty ? L("Tudo normal") : issues.joined(separator: ", "))
                             .font(.system(size: 18, weight: .bold)).foregroundStyle(issues.isEmpty ? .green : .orange)
                         Text("CPU \(Fmt.pct(m.cpu)) · \(L("Memória")) \(Fmt.pct(m.memFraction)) · \(NowView.shortBytes(m.diskFree)) \(L("livres"))")
-                            .font(.system(size: 12)).foregroundStyle(.secondary)
+                            .font(Theme.Typo.body).foregroundStyle(.secondary)
                     }
                     card(L("Tempo de tela"), action: { open(.history) }) {
                         if screenTime.isOn {
                             let cats = screenTime.byCategory([ScreenTime.dayKey(Date())])
                             Text(ScreenTimeCard.format(cats.values.reduce(0, +))).font(.system(size: 18, weight: .bold))
-                            Text(L("foco %@", ScreenTimeCard.format(cats[.focus] ?? 0))).font(.system(size: 12)).foregroundStyle(.secondary)
+                            Text(L("foco %@", ScreenTimeCard.format(cats[.focus] ?? 0))).font(Theme.Typo.body).foregroundStyle(.secondary)
                         } else {
                             Text(L("Desligado")).font(.system(size: 14, weight: .semibold))
                             Button(L("Ligar")) { screenTime.setOn(true) }.buttonStyle(.plain).foregroundStyle(Color.accentColor).font(.system(size: 12.5, weight: .semibold))

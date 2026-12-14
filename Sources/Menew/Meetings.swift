@@ -358,7 +358,7 @@ struct MeetingBanner: View {
                     RoundedRectangle(cornerRadius: 2).fill(meeting.color).frame(width: 4, height: 28)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(meeting.title).font(.system(size: 12, weight: .semibold)).lineLimit(1)
-                        Text(when(ctx.date)).font(.system(size: 11)).foregroundStyle(soon(ctx.date) ? Color.orange : .secondary)
+                        Text(when(ctx.date)).font(Theme.Typo.small).foregroundStyle(soon(ctx.date) ? Color.orange : .secondary)
                     }
                     Spacer(minLength: 6)
                     if today.count > 1 {

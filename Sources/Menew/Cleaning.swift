@@ -136,7 +136,7 @@ struct KeyboardLockView: View {
                 VStack(spacing: 8) {
                     Text(L("Teclado bloqueado")).font(.system(size: 28, weight: .bold, design: .rounded))
                     Text(L("Pode limpar à vontade. Nenhuma tecla vai funcionar."))
-                        .font(.system(size: 15)).foregroundStyle(.secondary)
+                        .font(Theme.Typo.title).foregroundStyle(.secondary)
                 }
                 Button { controller.unlockKeyboard() } label: {
                     Label(L("Desbloquear"), systemImage: "lock.open.fill")
@@ -166,7 +166,7 @@ struct ScreenCleanView: View {
                 VStack(spacing: 8) {
                     Image(systemName: "sparkles").font(.system(size: 28))
                     Text(L("Tela de limpeza")).font(.system(size: 20, weight: .semibold, design: .rounded))
-                    Text(L("Clique duas vezes ou aperte esc para sair")).font(.system(size: 13))
+                    Text(L("Clique duas vezes ou aperte esc para sair")).font(Theme.Typo.bodyLarge)
                 }
                 .foregroundStyle(.white.opacity(0.55))
                 .transition(.opacity)

@@ -201,7 +201,7 @@ struct UninstallerView: View {
                     if let icon = model.appIcon { Image(nsImage: icon).resizable().frame(width: 48, height: 48) }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(model.appName).font(.system(size: 17, weight: .bold))
-                        Text(app.path).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+                        Text(app.path).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                     }
                     Spacer()
                     Button(L("Outro app…")) { model.pick() }
@@ -216,10 +216,10 @@ struct UninstallerView: View {
                         }
                         if model.scanning {
                             RowDivider()
-                            HStack { ProgressView().controlSize(.small); Text(L("Procurando sobras…")).font(.system(size: 12)) }.padding(10)
+                            HStack { ProgressView().controlSize(.small); Text(L("Procurando sobras…")).font(Theme.Typo.body) }.padding(10)
                         } else if model.leftovers.isEmpty {
                             RowDivider()
-                            Text(L("Nenhuma sobra encontrada na Biblioteca.")).font(.system(size: 12)).foregroundStyle(.secondary).padding(10)
+                            Text(L("Nenhuma sobra encontrada na Biblioteca.")).font(Theme.Typo.body).foregroundStyle(.secondary).padding(10)
                         }
                     }
                     .glass()
@@ -236,7 +236,7 @@ struct UninstallerView: View {
                     Image(systemName: "trash.square").font(.system(size: 44)).foregroundStyle(.secondary)
                     Text(L("Arraste um app para cá")).font(.system(size: 15, weight: .semibold))
                     Text(L("O Menew acha as preferências, caches e dados que ele deixou e manda tudo para a Lixeira."))
-                        .font(.system(size: 12)).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 320)
+                        .font(Theme.Typo.body).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 320)
                     PillButton(title: L("Escolher app…"), icon: "folder") { model.pick() }
                 }
                 .frame(maxWidth: .infinity)
@@ -246,7 +246,7 @@ struct UninstallerView: View {
                 Spacer()
             }
             if let problem = model.problem {
-                Label(problem, systemImage: "exclamationmark.triangle.fill").font(.system(size: 12)).foregroundStyle(.orange)
+                Label(problem, systemImage: "exclamationmark.triangle.fill").font(Theme.Typo.body).foregroundStyle(.orange)
             }
         }
         .padding(20).padding(.top, 18)
@@ -264,7 +264,7 @@ struct UninstallerView: View {
         HStack(spacing: 10) {
             Toggle(title, isOn: selected).labelsHidden().disabled(fixed)
             Image(systemName: icon).foregroundStyle(.secondary).frame(width: 16)
-            Text(title).font(.system(size: 12)).lineLimit(1).truncationMode(.middle)
+            Text(title).font(Theme.Typo.body).lineLimit(1).truncationMode(.middle)
             Spacer(minLength: 8)
             Text(Fmt.bytes(size)).font(.system(size: 11.5)).monospacedDigit().foregroundStyle(.secondary)
         }

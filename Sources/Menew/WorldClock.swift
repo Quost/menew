@@ -187,7 +187,7 @@ struct WorldClockCard: View {
                                 .font(.system(size: 17, weight: .semibold, design: .rounded)).monospacedDigit()
                             Text(WorldClock.city(tz)).font(.system(size: 11, weight: .medium)).lineLimit(1)
                             Text([WorldClock.offset(tz, at: ctx.date), WorldClock.dayNote(ctx.date, in: tz)].compactMap { $0 }.joined(separator: " · "))
-                                .font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(1)
+                                .font(Theme.Typo.micro).foregroundStyle(.secondary).lineLimit(1)
                         }
                         .frame(maxWidth: .infinity)
                     }
@@ -223,7 +223,7 @@ struct WorldClockSettings: View {
                     } label: {
                         HStack {
                             Image(systemName: "plus.circle.fill").foregroundStyle(Color.accentColor)
-                            Text(WorldClock.city(tz)).font(.system(size: 12))
+                            Text(WorldClock.city(tz)).font(Theme.Typo.body)
                             Text(tz.identifier).font(.system(size: 10.5)).foregroundStyle(.tertiary)
                             Spacer()
                             Text(WorldClock.offset(tz)).font(.system(size: 10.5)).foregroundStyle(.secondary)

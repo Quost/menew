@@ -266,11 +266,11 @@ struct OrganizerView: View {
             HStack(spacing: 10) {
                 Image(systemName: "folder.fill").foregroundStyle(.blue)
                 Text(model.folder.lastPathComponent).font(.system(size: 14, weight: .semibold))
-                Button(L("Outra pasta…")) { model.chooseFolder() }.buttonStyle(.plain).foregroundStyle(Color.accentColor).font(.system(size: 12))
+                Button(L("Outra pasta…")) { model.chooseFolder() }.buttonStyle(.plain).foregroundStyle(Color.accentColor).font(Theme.Typo.body)
                 Spacer()
                 if model.working {
                     ProgressView(value: model.progress).frame(width: 140)
-                    Text(L("Lendo os arquivos…")).font(.system(size: 12)).foregroundStyle(.secondary)
+                    Text(L("Lendo os arquivos…")).font(Theme.Typo.body).foregroundStyle(.secondary)
                 } else {
                     PillButton(title: model.items.isEmpty ? L("Sugerir organização") : L("Sugerir de novo"), icon: "sparkles", primary: model.items.isEmpty) { model.scan() }
                 }
@@ -278,10 +278,10 @@ struct OrganizerView: View {
             Text(AIText.unavailableReason == nil
                  ? L("A IA do Mac lê cada arquivo e sugere um nome claro e uma pasta. Você revisa antes; nada é apagado, e dá para desfazer.")
                  : L("Sem Apple Intelligence, os arquivos vão para pastas por tipo (PDFs, Imagens, Instaladores…). Você revisa antes."))
-                .font(.system(size: 12)).foregroundStyle(.secondary)
+                .font(Theme.Typo.body).foregroundStyle(.secondary)
             if model.items.isEmpty {
                 VStack(spacing: 10) {
-                    if let m = model.message { Text(m).font(.system(size: 13)) }
+                    if let m = model.message { Text(m).font(Theme.Typo.bodyLarge) }
                     if !model.lastMoves.isEmpty {
                         PillButton(title: L("Desfazer"), icon: "arrow.uturn.backward") { model.undo() }
                         Button(L("Mostrar no Finder")) { NSWorkspace.shared.open(model.folder) }.buttonStyle(.plain).foregroundStyle(Color.accentColor)
@@ -297,7 +297,7 @@ struct OrganizerView: View {
                 .card(padding: 0)
                 HStack {
                     Text(L("%d de %d arquivos marcados", model.items.filter(\.include).count, model.items.count))
-                        .font(.system(size: 12)).foregroundStyle(.secondary)
+                        .font(Theme.Typo.body).foregroundStyle(.secondary)
                     Spacer()
                     PillButton(title: L("Organizar"), icon: "folder.badge.gearshape", primary: true) { model.apply() }
                         .disabled(model.working || !model.items.contains(where: \.include))
@@ -314,20 +314,20 @@ struct OrganizerView: View {
             Toggle(item.url.lastPathComponent, isOn: Binding(get: { item.include }, set: { _ in model.toggle(item.id) })).labelsHidden().toggleStyle(.checkbox)
             Image(nsImage: NSWorkspace.shared.icon(forFile: item.url.path)).resizable().frame(width: 26, height: 26)
             VStack(alignment: .leading, spacing: 3) {
-                Text(item.url.lastPathComponent).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                Text(item.url.lastPathComponent).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
                 HStack(spacing: 6) {
-                    Image(systemName: "arrow.turn.down.right").font(.system(size: 10)).foregroundStyle(.tertiary)
+                    Image(systemName: "arrow.turn.down.right").font(Theme.Typo.micro).foregroundStyle(.tertiary)
                     TextField("", text: Binding(get: { item.name }, set: { model.setName(item.id, $0) }))
                         .textFieldStyle(.plain).font(.system(size: 12.5, weight: .medium))
                         .accessibilityLabel(L("Nome"))
-                    Text("." + item.url.pathExtension).font(.system(size: 12)).foregroundStyle(.tertiary)
+                    Text("." + item.url.pathExtension).font(Theme.Typo.body).foregroundStyle(.tertiary)
                 }
             }
             Spacer(minLength: 8)
             Menu {
                 ForEach(model.folders, id: \.self) { f in Button(f) { model.setFolder(item.id, f) } }
             } label: {
-                Label(item.folder, systemImage: "folder").font(.system(size: 12)).lineLimit(1)
+                Label(item.folder, systemImage: "folder").font(Theme.Typo.body).lineLimit(1)
             }
             .menuStyle(.button).fixedSize()
         }

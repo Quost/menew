@@ -470,8 +470,8 @@ struct NotchSettingsSection: View {
                     HStack(alignment: .top, spacing: 10) {
                         Image(systemName: k.icon).font(.system(size: 12, weight: .medium)).foregroundStyle(.orange).frame(width: 18).padding(.top, 2)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(k.title).font(.system(size: 13))
-                            Text(k.detail).font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                            Text(k.title).font(Theme.Typo.bodyLarge)
+                            Text(k.detail).font(Theme.Typo.small).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                             if k == .meeting {
                                 Picker(L("Antecedência"), selection: $lead) {
                                     ForEach([1, 2, 5], id: \.self) { Text(L("%@ min antes", "\($0)")).tag($0) }
@@ -483,14 +483,14 @@ struct NotchSettingsSection: View {
                                 .toggleStyle(.checkbox).font(.system(size: 11.5))
                                 .help(L("Sem link nem convidados, o evento é um bloqueio na agenda (almoço, ginástica, foco) e não avisa."))
                                 if !muted.isEmpty {
-                                    Text(L("Nunca avisar de:")).font(.system(size: 11)).foregroundStyle(.secondary).padding(.top, 2)
+                                    Text(L("Nunca avisar de:")).font(Theme.Typo.small).foregroundStyle(.secondary).padding(.top, 2)
                                     FlowLayout(spacing: 6) {
                                         ForEach(muted, id: \.self) { t in
                                             Button {
                                                 muted.removeAll { $0 == t }; MeetingStore.mutedTitles = muted; NotchCenter.shared.update()
                                             } label: {
                                                 HStack(spacing: 4) { Text(t); Image(systemName: "xmark").font(.system(size: 8, weight: .bold)) }
-                                                    .font(.system(size: 11)).padding(.horizontal, 8).padding(.vertical, 3)
+                                                    .font(Theme.Typo.small).padding(.horizontal, 8).padding(.vertical, 3)
                                                     .background(Capsule().fill(Color.primary.opacity(0.07)))
                                             }
                                             .buttonStyle(.plain).help(L("Voltar a avisar de “%@”", t))

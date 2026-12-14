@@ -40,7 +40,7 @@ struct MemoryView: View {
                         .background(RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(0.03)))
                         .padding(16)
                 } else if list.isEmpty {
-                    Text(L("Nada encontrado")).font(.system(size: 13)).foregroundStyle(.secondary)
+                    Text(L("Nada encontrado")).font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     ScrollView {
@@ -83,7 +83,7 @@ struct MemoryView: View {
                         .accessibilityLabel(L("Limpar busca"))
                 }
             }
-            .font(.system(size: 13))
+            .font(Theme.Typo.bodyLarge)
             .padding(.horizontal, 10).padding(.vertical, 7)
             .background(RoundedRectangle(cornerRadius: 9).fill(Color.primary.opacity(0.06)))
             if MemoryAsk.shared.available && !store.query.isEmpty {
@@ -121,7 +121,7 @@ struct MemoryView: View {
             Text(L("Nunca mais perca o que passou pela sua tela")).font(.system(size: 16, weight: .semibold))
             Text(L("Aperte %@ e escolha uma área ou janela. O Menew guarda a imagem, lê o texto e anota de onde veio (app, janela e link). Depois é só buscar aqui ou na paleta.",
                    Shortcut.load(MemoryStore.shortcutKey, default: .memoryDefault).display))
-                .font(.system(size: 13)).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 420)
+                .font(Theme.Typo.bodyLarge).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 420)
             Text(MemoryFeed.Source.allCases.contains(where: \.isOn) ? L("Guardando sozinho o que você ligou nos Ajustes. Fica tudo no seu Mac.")
                  : L("Só guarda quando você pede. Fica tudo no seu Mac.")).font(.system(size: 11.5)).foregroundStyle(.tertiary)
             if !MemoryFeed.Source.allCases.contains(where: \.isOn) {
@@ -218,7 +218,7 @@ struct MemoryDetail: View {
                     }
                 }
                 if !item.text.isEmpty {
-                    Text(item.text).font(.system(size: 12)).foregroundStyle(.secondary).textSelection(.enabled)
+                    Text(item.text).font(Theme.Typo.body).foregroundStyle(.secondary).textSelection(.enabled)
                         .padding(10).frame(maxWidth: .infinity, alignment: .leading)
                         .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.04)))
                 }

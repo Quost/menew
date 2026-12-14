@@ -382,8 +382,8 @@ struct ScreenTimeCard: View {
                         }
                         ForEach(kinds.prefix(5), id: \.kind) { k in
                             HStack(spacing: 8) {
-                                Image(systemName: k.kind.icon).font(.system(size: 11)).foregroundStyle(st.level(k.kind).color).frame(width: 18)
-                                Text(k.kind.title).font(.system(size: 12)).lineLimit(1)
+                                Image(systemName: k.kind.icon).font(Theme.Typo.small).foregroundStyle(st.level(k.kind).color).frame(width: 18)
+                                Text(k.kind.title).font(Theme.Typo.body).lineLimit(1)
                                 Spacer(minLength: 4)
                                 GeometryReader { g in
                                     Capsule().fill(st.level(k.kind).color.opacity(0.75)).frame(width: max(3, g.size.width * k.seconds / max(1, kinds[0].seconds)))
@@ -398,8 +398,8 @@ struct ScreenTimeCard: View {
                     ForEach(totals.prefix(5), id: \.id) { t in
                         HStack(spacing: 8) {
                             Image(nsImage: Self.icon(t.id)).resizable().frame(width: 18, height: 18)
-                            Text(t.name).font(.system(size: 12)).lineLimit(1)
-                            Text(st.kind(t.id).title).font(.system(size: 10)).foregroundStyle(.tertiary).lineLimit(1)
+                            Text(t.name).font(Theme.Typo.body).lineLimit(1)
+                            Text(st.kind(t.id).title).font(Theme.Typo.micro).foregroundStyle(.tertiary).lineLimit(1)
                             Circle().fill(st.category(t.id).color).frame(width: 6, height: 6)
                             Spacer()
                             Text(Self.format(t.seconds / (range == .day ? 1 : Double(max(1, keys.filter { st.days[$0] != nil }.count)))))
@@ -418,14 +418,14 @@ struct ScreenTimeCard: View {
                             }
                         }
                     }
-                    Text(L("Clique com o botão direito num app para mudar o tipo ou quanto ele conta.")).font(.system(size: 10)).foregroundStyle(.tertiary)
+                    Text(L("Clique com o botão direito num app para mudar o tipo ou quanto ele conta.")).font(Theme.Typo.micro).foregroundStyle(.tertiary)
                 } else {
                     Text(L("Os números aparecem conforme você usa o Mac.")).font(.system(size: 11.5)).foregroundStyle(.secondary)
                 }
                 HStack {
                     Spacer()
-                    Button(L("Desligar")) { st.setOn(false) }.buttonStyle(.plain).font(.system(size: 11)).foregroundStyle(.secondary)
-                    Button(L("Apagar histórico")) { st.erase() }.buttonStyle(.plain).font(.system(size: 11)).foregroundStyle(.secondary)
+                    Button(L("Desligar")) { st.setOn(false) }.buttonStyle(.plain).font(Theme.Typo.small).foregroundStyle(.secondary)
+                    Button(L("Apagar histórico")) { st.erase() }.buttonStyle(.plain).font(Theme.Typo.small).foregroundStyle(.secondary)
                 }
             }
         }
@@ -511,8 +511,8 @@ struct KindLevelsEditor: View {
             Text(L("Quanto cada tipo conta")).font(.system(size: 13, weight: .semibold))
             ForEach(ScreenTime.Kind.allCases) { k in
                 HStack(spacing: 8) {
-                    Image(systemName: k.icon).font(.system(size: 11)).frame(width: 18).foregroundStyle(st.level(k).color)
-                    Text(k.title).font(.system(size: 12)).frame(width: 130, alignment: .leading)
+                    Image(systemName: k.icon).font(Theme.Typo.small).frame(width: 18).foregroundStyle(st.level(k).color)
+                    Text(k.title).font(Theme.Typo.body).frame(width: 130, alignment: .leading)
                     Picker(k.title, selection: Binding(get: { st.level(k) }, set: { st.setLevel($0, for: k) })) {
                         ForEach(ScreenTime.Category.allCases, id: \.self) { Text($0.title).tag($0) }
                     }

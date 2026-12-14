@@ -64,11 +64,23 @@ final class MemoryStore: ObservableObject {
         }
     }
 
+    private static let ioQueue = DispatchQueue(label: "menew.memory.io", qos: .utility)
+
     private func save() {
         guard !demo, let dir else { return }
         let enc = JSONEncoder()
         enc.dateEncodingStrategy = .iso8601
-        try? enc.encode(items).write(to: dir.appendingPathComponent("memory.json"), options: .atomic)
+        // Codifica aqui (os itens são da main), grava numa fila serial para não travar a interface
+        let url = dir.appendingPathComponent("memory.json")
+        do {
+            let data = try enc.encode(items)
+            Self.ioQueue.async {
+                do { try data.write(to: url, options: .atomic) }
+                catch { Log.persistence.error("memory.json was not saved: \(error.localizedDescription)") }
+            }
+        } catch {
+            Log.persistence.error("memory.json could not be encoded: \(error.localizedDescription)")
+        }
         // O Spotlight é atualizado logo depois, uma vez só para várias mudanças seguidas
         spotlightWork?.cancel()
         let w = DispatchWorkItem { MainActor.assumeIsolated { SpotlightMemory.index(MemoryStore.shared.items) } }

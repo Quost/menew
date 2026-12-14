@@ -65,7 +65,7 @@ struct ClipPauseMenu: View {
                     Label(label, systemImage: "pause.circle.fill")
                         .font(.system(size: 11, weight: .medium)).foregroundStyle(.orange)
                 } else {
-                    Image(systemName: "pause.circle").font(.system(size: 13)).foregroundStyle(.tertiary)
+                    Image(systemName: "pause.circle").font(Theme.Typo.bodyLarge).foregroundStyle(.tertiary)
                 }
             }
             .menuStyle(.button).buttonStyle(.borderless).menuIndicator(.hidden).fixedSize()
@@ -172,13 +172,13 @@ struct ClipRow: View {
                     .font(.system(size: 13, weight: .medium))
                     .lineLimit(1)
                 Text(meta)
-                    .font(.system(size: 11))
+                    .font(Theme.Typo.small)
                     .opacity(0.65)
                     .lineLimit(1)
             }
             Spacer(minLength: 4)
             if item.pinned {
-                Image(systemName: "pin.fill").font(.system(size: 10)).rotationEffect(.degrees(35))
+                Image(systemName: "pin.fill").font(Theme.Typo.micro).rotationEffect(.degrees(35))
                     .foregroundStyle(Color.orange)
             }
             if index < 9 {
@@ -224,7 +224,7 @@ struct ClipList: View {
                      : state.filter == .snippets ? L("Nenhum snippet ainda")
                      : state.filter == .passwords ? L("Nenhuma nota de senhas. Crie em Notas › nova nota de senhas.")
                      : L("Copie algo para começar"))
-                    .font(.system(size: 13)).foregroundStyle(.secondary)
+                    .font(Theme.Typo.bodyLarge).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
@@ -428,7 +428,7 @@ struct ClipPreview: View {
             } else {
                 VStack(spacing: 8) {
                     Image(systemName: "photo.badge.exclamationmark").font(.system(size: 30, weight: .light))
-                    Text(L("O arquivo desta imagem não foi encontrado.")).font(.system(size: 12))
+                    Text(L("O arquivo desta imagem não foi encontrado.")).font(Theme.Typo.body)
                 }
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, minHeight: 200)
@@ -440,7 +440,7 @@ struct ClipPreview: View {
                         Image(nsImage: NSWorkspace.shared.icon(forFile: path)).resizable().frame(width: 40, height: 40)
                         VStack(alignment: .leading, spacing: 2) {
                             Text((path as NSString).lastPathComponent).font(.system(size: 13, weight: .medium))
-                            Text((path as NSString).deletingLastPathComponent).font(.system(size: 11)).foregroundStyle(.secondary)
+                            Text((path as NSString).deletingLastPathComponent).font(Theme.Typo.small).foregroundStyle(.secondary)
                                 .lineLimit(1).truncationMode(.middle)
                         }
                     }
@@ -459,7 +459,7 @@ struct ClipPreview: View {
             } else if let u = item.url {
                 VStack(alignment: .leading, spacing: 8) {
                     Label(u.host() ?? L("Link"), systemImage: "globe").font(.system(size: 15, weight: .semibold))
-                    Text(u.absoluteString).font(.system(size: 13)).foregroundStyle(.blue).textSelection(.enabled)
+                    Text(u.absoluteString).font(Theme.Typo.bodyLarge).foregroundStyle(.blue).textSelection(.enabled)
                     PillButton(title: L("Abrir no navegador"), icon: "arrow.up.right") { NSWorkspace.shared.open(u) }
                         .padding(.top, 4)
                 }
@@ -544,7 +544,7 @@ struct ClipboardPanelView: View {
                 Spacer()
                 Text(L("%d itens", manager.items.count)).foregroundStyle(.tertiary)
             }
-            .font(.system(size: 11))
+            .font(Theme.Typo.small)
             .padding(.horizontal, 16).padding(.vertical, 9)
         }
         .id(language)

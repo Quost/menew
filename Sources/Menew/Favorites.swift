@@ -191,7 +191,7 @@ struct FavoritesSection: View {
                         }
                         .overlay(alignment: .topLeading) {
                             if editing {
-                                Image(systemName: "minus.circle.fill").font(.system(size: 15)).foregroundStyle(.white, .gray)
+                                Image(systemName: "minus.circle.fill").font(Theme.Typo.title).foregroundStyle(.white, .gray)
                                     .offset(x: -3, y: -3).allowsHitTesting(false)
                             }
                         }
@@ -201,7 +201,7 @@ struct FavoritesSection: View {
             if editing {
                 let rest = FavoriteAction.allCases.filter { !favorites.contains($0) }
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(L("Toque para adicionar aos favoritos")).font(.system(size: 11)).foregroundStyle(.secondary)
+                    Text(L("Toque para adicionar aos favoritos")).font(Theme.Typo.small).foregroundStyle(.secondary)
                     FlowLayout(spacing: 6) {
                         ForEach(rest) { f in
                             Button {

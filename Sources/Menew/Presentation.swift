@@ -153,7 +153,7 @@ struct AudioSection: View {
                 .background(Circle().fill(color.opacity(0.15)))
             VStack(alignment: .leading, spacing: 1) {
                 Text(input ? L("Microfone") : L("Saída de som")).font(.system(size: 12.5, weight: .semibold))
-                Text(current?.name ?? L("Nenhum")).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                Text(current?.name ?? L("Nenhum")).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 4)
             Menu {

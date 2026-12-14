@@ -235,7 +235,7 @@ struct NotchHoverView: View {
             ForEach(model.agents) { s in agentRow(s) }
             if model.moreAgents > 0 {
                 Button { NotchHover.run { MenewWindow.shared.show(.agents) } } label: {
-                    Text(L("e mais %d", model.moreAgents)).font(.system(size: 11)).foregroundStyle(.white.opacity(0.5))
+                    Text(L("e mais %d", model.moreAgents)).font(Theme.Typo.small).foregroundStyle(.white.opacity(0.5))
                 }
                 .buttonStyle(.plain).padding(.leading, 34)
             }
@@ -293,7 +293,7 @@ struct NotchHoverView: View {
                 if s.state == .working, let t = s.turnStart {
                     Text(t, style: .timer).font(.system(size: 12, weight: .medium)).monospacedDigit().foregroundStyle(.white.opacity(0.6))
                 }
-                Image(systemName: "terminal.fill").font(.system(size: 11)).foregroundStyle(.white.opacity(0.75))
+                Image(systemName: "terminal.fill").font(Theme.Typo.small).foregroundStyle(.white.opacity(0.75))
                     .frame(width: 28, height: 24)
                     .background(RoundedRectangle(cornerRadius: 7).fill(s.state == .waiting ? Color.orange.opacity(0.85) : .white.opacity(0.12)))
             }
@@ -335,7 +335,7 @@ struct NotchHoverView: View {
                             Text("\(Int(w.usedPercent.rounded()))%").font(.system(size: 11, weight: .semibold)).monospacedDigit()
                                 .foregroundStyle(w.usedPercent >= 90 ? Color.red : w.usedPercent >= 75 ? .orange : .white).fixedSize()
                             if let reset = w.resetsAt {
-                                Text(Self.resetShort(reset)).font(.system(size: 10)).foregroundStyle(.white.opacity(0.4)).fixedSize()
+                                Text(Self.resetShort(reset)).font(Theme.Typo.micro).foregroundStyle(.white.opacity(0.4)).fixedSize()
                             }
                         }
                         .help(w.resetsAt.map { L("%@: zera %@", w.label, $0.formatted(.relative(presentation: .named).locale(L10n.locale))) } ?? w.label)
@@ -383,7 +383,7 @@ struct NotchHoverView: View {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(m.title).font(.system(size: 12.5, weight: .semibold)).lineLimit(1)
                             Text(m.start > Date() ? L("às %@", m.start.formatted(date: .omitted, time: .shortened)) : L("agora"))
-                                .font(.system(size: 11)).foregroundStyle(.white.opacity(0.65))
+                                .font(Theme.Typo.small).foregroundStyle(.white.opacity(0.65))
                             if let a = model.after {
                                 Text(L("depois: %@ às %@", a.title, a.start.formatted(date: .omitted, time: .shortened)))
                                     .font(.system(size: 10.5)).foregroundStyle(.white.opacity(0.5)).lineLimit(1)
@@ -410,7 +410,7 @@ struct NotchHoverView: View {
                 } else if model.callSince != nil {
                     Label(L("Em chamada"), systemImage: "phone.fill").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(.green)
                 } else {
-                    Label(L("Sem reuniões chegando"), systemImage: "calendar").font(.system(size: 12)).foregroundStyle(.white.opacity(0.65))
+                    Label(L("Sem reuniões chegando"), systemImage: "calendar").font(Theme.Typo.body).foregroundStyle(.white.opacity(0.65))
                 }
                 Spacer(minLength: 4)
                 if let since = model.recordingSince {

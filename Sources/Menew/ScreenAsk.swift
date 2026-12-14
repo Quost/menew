@@ -174,7 +174,7 @@ struct ScreenAskView: View {
             }
             if let reason = AIText.unavailableReason {
                 Text(L("Com a Apple Intelligence, dá para perguntar sobre esse texto. (%@)", reason))
-                    .font(.system(size: 11)).foregroundStyle(.secondary)
+                    .font(Theme.Typo.small).foregroundStyle(.secondary)
             } else {
                 HStack(spacing: 6) {
                     ForEach(ScreenAsk.Quick.allCases, id: \.self) { q in

@@ -87,7 +87,7 @@ struct LegendValue: View {
         VStack(alignment: .leading, spacing: 1) {
             HStack(spacing: 4) {
                 Circle().fill(color).frame(width: 6, height: 6)
-                Text(title).font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(1)
+                Text(title).font(Theme.Typo.micro).foregroundStyle(.secondary).lineLimit(1)
             }
             Text(value).font(.system(size: 12, weight: .semibold)).monospacedDigit()
         }
@@ -181,7 +181,7 @@ struct CoreBars: View {
         return VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(title).font(.system(size: 11, weight: .semibold))
-                Text(detail).font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(1)
+                Text(detail).font(Theme.Typo.micro).foregroundStyle(.secondary).lineLimit(1)
                 Spacer(minLength: 4)
                 Text("\(avg)%").font(.system(size: 11.5, weight: .semibold)).monospacedDigit()
             }
@@ -205,7 +205,7 @@ private struct BatteryValue: View {
     let title: String, value: String, color: Color
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(title).font(.system(size: 10)).foregroundStyle(.secondary)
+            Text(title).font(Theme.Typo.micro).foregroundStyle(.secondary)
             Text(value).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(color).monospacedDigit()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -225,13 +225,13 @@ struct ProcessRow: View {
                 if let icon = AppIcons.icon(forProcess: p.name) {
                     Image(nsImage: icon).resizable()
                 } else {
-                    Image(systemName: "gearshape.fill").font(.system(size: 10)).foregroundStyle(.secondary)
+                    Image(systemName: "gearshape.fill").font(Theme.Typo.micro).foregroundStyle(.secondary)
                 }
             }
             .frame(width: 18, height: 18)
-            Text(p.name).font(.system(size: 12)).lineLimit(1)
+            Text(p.name).font(Theme.Typo.body).lineLimit(1)
             Spacer(minLength: 6)
-            Text(Fmt.mem(p.memKB * 1024)).font(.system(size: 11)).foregroundStyle(.tertiary).monospacedDigit()
+            Text(Fmt.mem(p.memKB * 1024)).font(Theme.Typo.small).foregroundStyle(.tertiary).monospacedDigit()
             UsageBar(fraction: min(p.cpu / 100, 1), color: Theme.cpu, height: 4).frame(width: 44)
             ZStack(alignment: .trailing) {
                 Text(String(format: "%.0f%%", p.cpu)).font(.system(size: 11.5, weight: .medium)).monospacedDigit()

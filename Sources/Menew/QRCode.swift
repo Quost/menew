@@ -134,7 +134,7 @@ struct QRView: View {
                 SecureField(L("Senha"), text: $model.wifiPassword).textFieldStyle(.roundedBorder)
             }
             Text(model.mode == .wifi ? L("Aponte a câmera do celular para entrar na rede.") : L("Aponte a câmera do celular para abrir no telefone."))
-                .font(.system(size: 11)).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                .font(Theme.Typo.small).foregroundStyle(.secondary).multilineTextAlignment(.center)
             HStack {
                 PillButton(title: L("Fechar"), icon: "xmark", action: close).keyboardShortcut(.cancelAction)
                 Spacer()

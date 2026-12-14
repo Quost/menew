@@ -114,7 +114,7 @@ struct PasteQueueBanner: View {
                     Text(queue.items.isEmpty ? L("Fila de colagem") : L("Fila de colagem · %d", queue.items.count))
                         .font(.system(size: 12, weight: .semibold))
                     Text(queue.items.first.map { L("Próximo ⌘V: %@", $0.preview) } ?? L("Copie os itens na ordem em que vai colar"))
-                        .font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                        .font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
                 }
                 Spacer(minLength: 4)
                 PillButton(title: L("Parar"), icon: "stop.fill") { queue.stop() }

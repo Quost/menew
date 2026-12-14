@@ -83,7 +83,7 @@ struct BatteryTrendRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(L("Histórico da saúde")).font(.system(size: 10)).foregroundStyle(.secondary)
+                Text(L("Histórico da saúde")).font(Theme.Typo.micro).foregroundStyle(.secondary)
                 Text(change).font(.system(size: 12, weight: .semibold))
                 Text(L("~%d ciclos por mês", Int(trend.cyclesPerMonth.rounded()))).font(.system(size: 10.5)).foregroundStyle(.secondary)
             }

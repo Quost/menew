@@ -268,7 +268,7 @@ struct ProfilesSection: View {
                 .frame(width: 28, height: 28)
             VStack(alignment: .leading, spacing: 1) {
                 Text(p.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
-                Text(p.summary).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                Text(p.summary).font(Theme.Typo.small).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer()
             HStack(spacing: -6) {
@@ -343,7 +343,7 @@ struct ProfileEditor: View {
                             Text(app.name).font(.system(size: 12.5))
                             Spacer()
                             Text(app.frames.count == 1 ? L("1 janela") : L("%d janelas", app.frames.count))
-                                .font(.system(size: 11)).foregroundStyle(.secondary)
+                                .font(Theme.Typo.small).foregroundStyle(.secondary)
                             IconButton(icon: "minus.circle", help: L("Tirar do perfil")) {
                                 profile.apps.removeAll { $0.id == app.id }
                             }
